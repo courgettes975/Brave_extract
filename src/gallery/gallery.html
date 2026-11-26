@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brave_extract</title>
+  <link rel="stylesheet" href="../ui/theme.css">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+  <a class="skip sr-only" href="#grid" data-i18n="skipToGallery"></a>
+  <header class="app-header">
+    <div class="brand">
+      <img src="../icons/icon-32.png" alt="" width="24" height="24">
+      <div>
+        <h1>Brave_extract</h1>
+        <p id="page-url" class="muted page-url"></p>
+      </div>
+    </div>
+    <div class="scan-actions">
+      <button id="btn-scan" class="btn primary" type="button" data-i18n="btnScan"></button>
+      <button id="btn-deep" class="btn" type="button" data-i18n="btnDeepScan"></button>
+      <button id="btn-pause" class="btn hidden" type="button" data-i18n="btnPause"></button>
+      <button id="btn-resume" class="btn hidden" type="button" data-i18n="btnResume"></button>
+      <button id="btn-stop" class="btn danger hidden" type="button" data-i18n="btnStop"></button>
+      <button id="btn-rescan" class="btn hidden" type="button" data-i18n="btnRescan"></button>
+      <label class="expert-toggle"><input id="expert" type="checkbox"><span data-i18n="expertMode"></span></label>
+      <button id="btn-options" class="btn small" type="button" data-i18n="openOptions"></button>
+    </div>
+  </header>
+
+  <div class="status-line">
+    <span id="status" role="status" aria-live="polite"></span>
+    <div id="scan-progress" class="progress hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-i18n-aria-label="analysisProgress"><div></div></div>
+  </div>
+  <div id="error" class="error-box hidden" role="alert"></div>
+  <div id="permission-help" class="hidden permission-help">
+    <span data-i18n="permissionHelp"></span>
+    <button id="btn-grant" class="btn small" type="button" data-i18n="btnGrantAccess"></button>
+  </div>
+
+  <section class="counters" aria-live="polite" aria-atomic="true">
+    <span><span data-i18n="countDetectedLong"></span> <strong id="count-detected">0</strong></span>
+    <span><span data-i18n="countFilteredLong"></span> <strong id="count-filtered">0</strong></span>
+    <span><span data-i18n="countSelectedLong"></span> <strong id="count-selected">0</strong></span>
+  </section>
+
+  <section class="toolbar" aria-label="Filtres rapides">
+    <div class="presets" id="presets" role="group" data-i18n-aria-label="presetsLabel"></div>
+    <label class="toggle"><input id="best-only" type="checkbox"><span data-i18n="bestQualityOnly"></span></label>
+  </section>
+
+  <section class="toolbar">
+    <input id="search" type="search" data-i18n-placeholder="searchPlaceholder" data-i18n-aria-label="searchPlaceholder">
+    <label><span data-i18n="sortLabel"></span>
+      <select id="sort"></select>
+    </label>
+    <div class="view-toggle" role="group" data-i18n-aria-label="viewMode">
+      <button id="view-grid" class="chip" type="button" aria-pressed="true" data-i18n="viewGrid"></button>
+      <button id="view-list" class="chip" type="button" aria-pressed="false" data-i18n="viewList"></button>
+    </div>
+    <label><span data-i18n="thumbSize"></span>
+      <input id="thumb-size" type="range" min="120" max="320" step="20" value="200">
+    </label>
+  </section>
+
+  <details id="filters-panel" class="panel">
+    <summary data-i18n="advancedFilters"></summary>
+    <div class="filters">
+      <fieldset>
+        <legend data-i18n="dimensionsLegend"></legend>
+        <label><span data-i18n="minWidth"></span>
+          <input id="min-width" type="number" min="0" max="100000" step="1" list="width-presets">
+        </label>
+        <datalist id="width-presets"></datalist>
+        <label><span data-i18n="minHeight"></span>
+          <input id="min-height" type="number" min="0" max="100000" step="1" list="height-presets">
+        </label>
+        <datalist id="height-presets"></datalist>
+        <div class="presets" id="presets-all"></div>
+      </fieldset>
+      <fieldset id="formats">
+        <legend data-i18n="formatsLegend"></legend>
+      </fieldset>
+      <fieldset id="orientation">
+        <legend data-i18n="orientationLegend"></legend>
+      </fieldset>
+      <fieldset id="ratio">
+        <legend data-i18n="ratioLegend"></legend>
+        <label class="custom-ratio"><span data-i18n="customRatio"></span>
+          <input id="custom-ratio" type="text" placeholder="21:9" size="6">
+        </label>
+      </fieldset>
+      <fieldset id="others">
+        <legend data-i18n="otherFiltersLegend"></legend>
+      </fieldset>
+      <fieldset id="sources" class="expert-only">
+        <legend data-i18n="sourcesLegend"></legend>
+      </fieldset>
+      <div class="filter-actions">
+        <button id="btn-reset-filters" class="btn small" type="button" data-i18n="resetFilters"></button>
+      </div>
+    </div>
+  </details>
+
+  <section class="selection-bar" aria-label="Sélection">
+    <button id="sel-all" class="btn small" type="button" data-i18n="selectAllDetected"></button>
+    <button id="sel-filtered" class="btn small" type="button" data-i18n="selectFiltered"></button>
+    <button id="sel-visible" class="btn small" type="button" data-i18n="selectVisible"></button>
+    <button id="sel-best" class="btn small" type="button" data-i18n="selectBestOnly"></button>
+    <button id="sel-invert" class="btn small" type="button" data-i18n="invertSelection"></button>
+    <button id="sel-none" class="btn small" type="button" data-i18n="selectNone"></button>
+    <span class="spacer"></span>
+    <button id="dl-selection" class="btn primary" type="button" data-i18n="downloadSelection"></button>
+    <button id="dl-filtered" class="btn" type="button" data-i18n="downloadFiltered"></button>
+    <button id="dl-best" class="btn" type="button" data-i18n="downloadBest"></button>
+  </section>
+
+  <section id="downloads-panel" class="panel downloads hidden" aria-live="polite">
+    <div class="downloads-head">
+      <strong data-i18n="downloadsTitle"></strong>
+      <span id="dl-text"></span>
+      <span class="spacer"></span>
+      <button id="dl-pause" class="btn small" type="button" data-i18n="btnPause"></button>
+      <button id="dl-resume" class="btn small hidden" type="button" data-i18n="btnResume"></button>
+      <button id="dl-cancel" class="btn small danger" type="button" data-i18n="btnCancel"></button>
+      <button id="dl-retry" class="btn small hidden" type="button" data-i18n="retryFailed"></button>
+      <button id="dl-clear" class="btn small" type="button" data-i18n="clearList"></button>
+    </div>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-i18n-aria-label="downloadsTitle"><div id="dl-bar"></div></div>
+    <ul id="dl-errors" class="dl-errors"></ul>
+  </section>
+
+  <div class="panels">
+    <details id="stats-panel" class="panel">
+      <summary data-i18n="statsTitle"></summary>
+      <div id="stats" class="stats"></div>
+    </details>
+    <details id="limits-panel" class="panel hidden">
+      <summary data-i18n="limitationsTitle"></summary>
+      <ul id="limitations"></ul>
+    </details>
+    <details id="export-panel" class="panel">
+      <summary data-i18n="exportTitle"></summary>
+      <div class="export">
+        <label><span data-i18n="exportScope"></span>
+          <select id="export-scope">
+            <option value="filtered" data-i18n="scopeFiltered"></option>
+            <option value="selected" data-i18n="scopeSelected"></option>
+            <option value="all" data-i18n="scopeAll"></option>
+          </select>
+        </label>
+        <button class="btn small" type="button" data-export="csv">CSV</button>
+        <button class="btn small" type="button" data-export="json">JSON</button>
+        <button class="btn small" type="button" data-export="txt">TXT</button>
+      </div>
+    </details>
+    <details id="expert-panel" class="panel expert-only">
+      <summary data-i18n="expertTitle"></summary>
+      <div class="expert">
+        <p class="muted" data-i18n="contentCompareHelp"></p>
+        <button id="btn-content" class="btn small" type="button" data-i18n="btnContentCompare"></button>
+        <button id="btn-diagnostic" class="btn small" type="button" data-i18n="exportDiagnostic"></button>
+        <div id="network-state" class="muted"></div>
+        <h3 data-i18n="logTitle"></h3>
+        <ol id="log" class="log"></ol>
+      </div>
+    </details>
+  </div>
+
+  <main>
+    <p id="empty" class="muted empty hidden"></p>
+    <ul id="grid" class="grid" tabindex="-1" data-i18n-aria-label="galleryLabel"></ul>
+    <div id="sentinel" aria-hidden="true"></div>
+  </main>
+
+  <dialog id="details" aria-labelledby="details-title">
+    <form method="dialog" class="dialog-head">
+      <h2 id="details-title"></h2>
+      <button class="btn small" value="close" data-i18n="close"></button>
+    </form>
+    <div id="details-body" class="details-body"></div>
+  </dialog>
+
+  <script src="gallery.js"></script>
+</body>
+</html>

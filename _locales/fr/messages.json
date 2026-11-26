@@ -1,0 +1,1151 @@
+{
+  "extName": {
+    "message": "Brave_extract"
+  },
+  "extDescription": {
+    "message": "Détecte, analyse, filtre et télécharge les images d'une page Web selon leurs dimensions réelles. Fonctionne localement, sans collecte de données."
+  },
+  "actionTitle": {
+    "message": "Brave_extract : scanner les images de la page"
+  },
+  "cmdQuickScan": {
+    "message": "Lancer un scan rapide de la page"
+  },
+  "cmdDeepScan": {
+    "message": "Lancer un scan approfondi de la page"
+  },
+  "cmdOpenGallery": {
+    "message": "Ouvrir la galerie Brave_extract"
+  },
+  "menuScan": {
+    "message": "Scanner les images de cette page"
+  },
+  "menuDownloadImage": {
+    "message": "Télécharger cette image"
+  },
+  "menuOpenGallery": {
+    "message": "Ouvrir la galerie"
+  },
+  "menuBestResolution": {
+    "message": "Rechercher la meilleure résolution"
+  },
+  "btnScan": {
+    "message": "Scanner la page"
+  },
+  "btnDeepScan": {
+    "message": "Scan approfondi"
+  },
+  "btnStop": {
+    "message": "Arrêter le scan"
+  },
+  "btnRescan": {
+    "message": "Rescanner"
+  },
+  "btnPause": {
+    "message": "Suspendre"
+  },
+  "btnResume": {
+    "message": "Reprendre"
+  },
+  "btnCancel": {
+    "message": "Annuler"
+  },
+  "btnGrantAccess": {
+    "message": "Autoriser l'accès étendu"
+  },
+  "btnContentCompare": {
+    "message": "Comparer par contenu"
+  },
+  "quickScan": {
+    "message": "scan rapide"
+  },
+  "deepScan": {
+    "message": "scan approfondi"
+  },
+  "analysisProgress": {
+    "message": "Progression de l'analyse"
+  },
+  "analysisCount": {
+    "message": "analyse : {0} / {1} images"
+  },
+  "countDetected": {
+    "message": "détectées"
+  },
+  "countFiltered": {
+    "message": "après filtre"
+  },
+  "countSelected": {
+    "message": "sélectionnées"
+  },
+  "countDetectedLong": {
+    "message": "Images détectées :"
+  },
+  "countFilteredLong": {
+    "message": "Images après filtrage :"
+  },
+  "countSelectedLong": {
+    "message": "Images sélectionnées :"
+  },
+  "presetsLabel": {
+    "message": "Résolution minimale"
+  },
+  "presetAll": {
+    "message": "Toutes"
+  },
+  "presetHd": {
+    "message": "≥ 1280 × 720"
+  },
+  "presetFhd": {
+    "message": "≥ 1920 × 1080"
+  },
+  "presetQhd": {
+    "message": "≥ 2560 × 1440"
+  },
+  "presetUhd4k": {
+    "message": "≥ 3840 × 2160"
+  },
+  "presetUhd8k": {
+    "message": "≥ 7680 × 4320 (8K UHD+)"
+  },
+  "bestQualityOnly": {
+    "message": "Meilleure qualité uniquement"
+  },
+  "selectAll": {
+    "message": "Tout sélectionner"
+  },
+  "selectNone": {
+    "message": "Tout désélectionner"
+  },
+  "selectAllDetected": {
+    "message": "Toutes les images"
+  },
+  "selectFiltered": {
+    "message": "Images filtrées"
+  },
+  "selectVisible": {
+    "message": "Images visibles sur la page"
+  },
+  "selectBestOnly": {
+    "message": "Meilleure de chaque groupe"
+  },
+  "invertSelection": {
+    "message": "Inverser"
+  },
+  "selectedCount": {
+    "message": "{0} image(s) sélectionnée(s)"
+  },
+  "downloadSelection": {
+    "message": "Télécharger la sélection"
+  },
+  "downloadFiltered": {
+    "message": "Télécharger les images filtrées"
+  },
+  "downloadBest": {
+    "message": "Télécharger la meilleure résolution"
+  },
+  "downloadAllVariants": {
+    "message": "Télécharger toutes les variantes"
+  },
+  "downloadQueued": {
+    "message": "{0} téléchargement(s) ajouté(s) à la file"
+  },
+  "downloadProgress": {
+    "message": "Téléchargement : {0} / {1}"
+  },
+  "downloadFailedCount": {
+    "message": "{0} en échec"
+  },
+  "downloadCancelledCount": {
+    "message": "{0} annulé(s)"
+  },
+  "downloadsTitle": {
+    "message": "Téléchargements"
+  },
+  "retryFailed": {
+    "message": "Réessayer les échecs"
+  },
+  "clearList": {
+    "message": "Vider la liste"
+  },
+  "openGallery": {
+    "message": "Ouvrir la galerie complète"
+  },
+  "openOptions": {
+    "message": "Options"
+  },
+  "moreInGallery": {
+    "message": "+ {0} autres images dans la galerie"
+  },
+  "previewList": {
+    "message": "Aperçu des images"
+  },
+  "skipToGallery": {
+    "message": "Aller à la galerie"
+  },
+  "expertMode": {
+    "message": "Mode expert"
+  },
+  "searchPlaceholder": {
+    "message": "Rechercher : nom, URL, extension, format, source…"
+  },
+  "sortLabel": {
+    "message": "Trier :"
+  },
+  "viewMode": {
+    "message": "Mode d'affichage"
+  },
+  "viewGrid": {
+    "message": "Grille"
+  },
+  "viewList": {
+    "message": "Liste"
+  },
+  "thumbSize": {
+    "message": "Taille des vignettes"
+  },
+  "advancedFilters": {
+    "message": "Filtres avancés"
+  },
+  "dimensionsLegend": {
+    "message": "Dimensions minimales (px)"
+  },
+  "minWidth": {
+    "message": "Largeur minimale"
+  },
+  "minHeight": {
+    "message": "Hauteur minimale"
+  },
+  "formatsLegend": {
+    "message": "Formats"
+  },
+  "orientationLegend": {
+    "message": "Orientation"
+  },
+  "ratioLegend": {
+    "message": "Ratio"
+  },
+  "customRatio": {
+    "message": "Ratio personnalisé"
+  },
+  "ratioAll": {
+    "message": "Tous"
+  },
+  "ratioCustom": {
+    "message": "Personnalisé"
+  },
+  "otherFiltersLegend": {
+    "message": "Autres filtres"
+  },
+  "sourcesLegend": {
+    "message": "Sources de détection"
+  },
+  "resetFilters": {
+    "message": "Réinitialiser les filtres"
+  },
+  "errInvalidRatio": {
+    "message": "Ratio invalide. Exemples : 21:9 ou 2.33"
+  },
+  "orientation_all": {
+    "message": "Toutes"
+  },
+  "orientation_landscape": {
+    "message": "Paysage"
+  },
+  "orientation_portrait": {
+    "message": "Portrait"
+  },
+  "orientation_square": {
+    "message": "Carrée"
+  },
+  "orientation_unknown": {
+    "message": "Inconnue"
+  },
+  "format_jpeg": {
+    "message": "JPG / JPEG"
+  },
+  "format_png": {
+    "message": "PNG"
+  },
+  "format_webp": {
+    "message": "WebP"
+  },
+  "format_avif": {
+    "message": "AVIF"
+  },
+  "format_gif": {
+    "message": "GIF"
+  },
+  "format_svg": {
+    "message": "SVG"
+  },
+  "format_bmp": {
+    "message": "BMP"
+  },
+  "format_ico": {
+    "message": "ICO"
+  },
+  "format_other": {
+    "message": "Autres formats"
+  },
+  "formatUnknown": {
+    "message": "Format inconnu"
+  },
+  "filter_hideDuplicates": {
+    "message": "Masquer les doublons"
+  },
+  "filter_hideSmallIcons": {
+    "message": "Masquer les petites icônes"
+  },
+  "filter_hideFavicons": {
+    "message": "Masquer les favicons"
+  },
+  "filter_hideTracking": {
+    "message": "Ignorer les images de tracking (détection probable)"
+  },
+  "filter_onlyVisible": {
+    "message": "Uniquement les images visibles"
+  },
+  "filter_onlyAccessible": {
+    "message": "Uniquement les images accessibles"
+  },
+  "filter_onlyKnownDimensions": {
+    "message": "Uniquement les dimensions connues"
+  },
+  "filter_hideDataUrls": {
+    "message": "Masquer les data URLs"
+  },
+  "filter_hideSvg": {
+    "message": "Masquer les SVG"
+  },
+  "filter_hideAnimatedGif": {
+    "message": "Masquer les GIF animés"
+  },
+  "filter_hideTransparent": {
+    "message": "Masquer les images transparentes"
+  },
+  "filter_bestQualityOnly": {
+    "message": "Meilleure résolution uniquement"
+  },
+  "trackingHelp": {
+    "message": "Heuristique : 1×1 px, URL ou domaine de mesure connu, ressource invisible. C'est une détection probable, pas une certitude."
+  },
+  "needsContentHelp": {
+    "message": "Nécessite la comparaison par contenu (mode expert) pour être détecté."
+  },
+  "sort_order": {
+    "message": "Ordre de détection"
+  },
+  "sort_width_asc": {
+    "message": "Largeur ↑"
+  },
+  "sort_width_desc": {
+    "message": "Largeur ↓"
+  },
+  "sort_height_asc": {
+    "message": "Hauteur ↑"
+  },
+  "sort_height_desc": {
+    "message": "Hauteur ↓"
+  },
+  "sort_pixels_asc": {
+    "message": "Résolution ↑"
+  },
+  "sort_pixels_desc": {
+    "message": "Résolution ↓"
+  },
+  "sort_name_asc": {
+    "message": "Nom A-Z"
+  },
+  "sort_name_desc": {
+    "message": "Nom Z-A"
+  },
+  "sort_format": {
+    "message": "Format"
+  },
+  "sort_ratio": {
+    "message": "Ratio"
+  },
+  "sort_source": {
+    "message": "Source"
+  },
+  "sort_url": {
+    "message": "URL"
+  },
+  "sort_size_asc": {
+    "message": "Taille de fichier ↑ (si connue)"
+  },
+  "sort_size_desc": {
+    "message": "Taille de fichier ↓ (si connue)"
+  },
+  "phase_inject": {
+    "message": "Préparation"
+  },
+  "phase_discover": {
+    "message": "Détection des images"
+  },
+  "phase_observe": {
+    "message": "Observation des changements de la page"
+  },
+  "phase_scroll": {
+    "message": "Défilement automatique"
+  },
+  "phase_network": {
+    "message": "Observation réseau"
+  },
+  "phase_analyze": {
+    "message": "Analyse des dimensions"
+  },
+  "phase_content": {
+    "message": "Analyse du contenu"
+  },
+  "phase_done": {
+    "message": "Terminé"
+  },
+  "status_idle": {
+    "message": "Aucun scan"
+  },
+  "status_starting": {
+    "message": "Démarrage…"
+  },
+  "status_scanning": {
+    "message": "Scan en cours"
+  },
+  "status_analyzing": {
+    "message": "Analyse en cours"
+  },
+  "status_paused": {
+    "message": "Suspendu"
+  },
+  "status_completed": {
+    "message": "Scan terminé"
+  },
+  "status_stopped": {
+    "message": "Scan arrêté"
+  },
+  "status_error": {
+    "message": "Erreur"
+  },
+  "scanStopped": {
+    "message": "Scan arrêté"
+  },
+  "dimsUnknown": {
+    "message": "Dimensions inconnues"
+  },
+  "dimsEstimatedWidth": {
+    "message": "≈ {0} px de large (estimation)"
+  },
+  "dimsDeclared": {
+    "message": "{0} (déclaré)"
+  },
+  "confidence_confirmed": {
+    "message": "dimensions confirmées"
+  },
+  "confidence_declared": {
+    "message": "dimensions déclarées par la page"
+  },
+  "confidence_estimated": {
+    "message": "dimensions estimées"
+  },
+  "confidence_unknown": {
+    "message": "dimensions inconnues"
+  },
+  "megapixels": {
+    "message": "{0} mégapixels"
+  },
+  "access_accessible": {
+    "message": "accessible"
+  },
+  "access_inaccessible": {
+    "message": "inaccessible"
+  },
+  "access_unknown": {
+    "message": "non vérifié"
+  },
+  "mimeSource_content": {
+    "message": "contenu du fichier"
+  },
+  "mimeSource_network": {
+    "message": "en-têtes réseau"
+  },
+  "mimeSource_data_url": {
+    "message": "data URL"
+  },
+  "mimeSource_element": {
+    "message": "attribut HTML"
+  },
+  "mimeSource_metadata": {
+    "message": "métadonnées"
+  },
+  "mimeSource_extension": {
+    "message": "extension de l'URL"
+  },
+  "mimeSource_unknown": {
+    "message": "inconnue"
+  },
+  "frame_main": {
+    "message": "frame principale"
+  },
+  "frame_same_origin": {
+    "message": "iframe de même origine"
+  },
+  "frame_cross_origin": {
+    "message": "iframe d'origine différente"
+  },
+  "nameInlineSvg": {
+    "message": "SVG inline"
+  },
+  "nameCanvas": {
+    "message": "Export de canvas"
+  },
+  "nameDataUrl": {
+    "message": "data URL"
+  },
+  "nameBlob": {
+    "message": "ressource blob"
+  },
+  "badgeBest": {
+    "message": "Meilleure"
+  },
+  "badgeVariant": {
+    "message": "Variante"
+  },
+  "badgeUnknownDims": {
+    "message": "Dim. inconnues"
+  },
+  "badgeEstimated": {
+    "message": "Estimé"
+  },
+  "badgeInaccessible": {
+    "message": "Inaccessible"
+  },
+  "badgeTracking": {
+    "message": "Tracking ?"
+  },
+  "badgeCanvas": {
+    "message": "Canvas exporté"
+  },
+  "badgeIframe": {
+    "message": "iframe"
+  },
+  "canvasHelp": {
+    "message": "Image générée à partir d'un canvas de la page, pas un fichier original du site."
+  },
+  "variantsCount": {
+    "message": "{0} variantes dans le groupe"
+  },
+  "variantsTitle": {
+    "message": "Variantes disponibles ({0})"
+  },
+  "selectBestVariant": {
+    "message": "Sélectionner la meilleure"
+  },
+  "bestUnknown": {
+    "message": "Dimensions insuffisantes pour désigner honnêtement la meilleure variante."
+  },
+  "bestUnknownSome": {
+    "message": "Certains groupes n'ont pas de meilleure variante déterminable (dimensions inconnues)."
+  },
+  "bestTie": {
+    "message": "Égalité : plusieurs variantes ont la même résolution."
+  },
+  "groupReason_exact": {
+    "message": "Doublons stricts"
+  },
+  "groupReason_normalized": {
+    "message": "Même URL après normalisation (protocole, domaine, paramètres non visuels)."
+  },
+  "groupReason_cdn_params": {
+    "message": "Variantes probables d'un CDN (paramètres de taille, format ou qualité)."
+  },
+  "groupReason_srcset": {
+    "message": "Candidats srcset / picture du même élément."
+  },
+  "groupReason_content_hash": {
+    "message": "Contenu identique ou très similaire."
+  },
+  "groupReason_single": {
+    "message": "Image unique"
+  },
+  "actionDownload": {
+    "message": "Télécharger"
+  },
+  "actionOpen": {
+    "message": "Ouvrir l'original"
+  },
+  "actionCopyUrl": {
+    "message": "Copier l'URL"
+  },
+  "actionCopyInfo": {
+    "message": "Copier les infos"
+  },
+  "actionVariants": {
+    "message": "Variantes ({0})"
+  },
+  "openDetailsFor": {
+    "message": "Détails de {0}"
+  },
+  "selectImage": {
+    "message": "Sélectionner {0}"
+  },
+  "previewUnavailable": {
+    "message": "Aperçu indisponible (protection du site, CORS ou ressource expirée). Le téléchargement peut tout de même fonctionner."
+  },
+  "copied": {
+    "message": "Copié dans le presse-papiers"
+  },
+  "copyFailed": {
+    "message": "Copie impossible"
+  },
+  "close": {
+    "message": "Fermer"
+  },
+  "yes": {
+    "message": "oui"
+  },
+  "no": {
+    "message": "non"
+  },
+  "galleryLabel": {
+    "message": "Galerie des images détectées"
+  },
+  "emptyNoScan": {
+    "message": "Aucun scan pour cet onglet. Lancez un scan."
+  },
+  "emptyScanning": {
+    "message": "Recherche des images…"
+  },
+  "emptyNoImages": {
+    "message": "Aucune image détectée sur cette page."
+  },
+  "emptyFiltered": {
+    "message": "Aucune image ne correspond aux filtres actifs."
+  },
+  "infoName": {
+    "message": "Nom"
+  },
+  "infoDimensions": {
+    "message": "Dimensions"
+  },
+  "infoDeclared": {
+    "message": "Dimensions déclarées"
+  },
+  "infoDisplayed": {
+    "message": "Dimensions affichées (CSS)"
+  },
+  "infoDescriptors": {
+    "message": "Descripteurs srcset"
+  },
+  "infoFormat": {
+    "message": "Format"
+  },
+  "infoRatio": {
+    "message": "Ratio"
+  },
+  "infoOrientation": {
+    "message": "Orientation"
+  },
+  "infoPixels": {
+    "message": "Pixels"
+  },
+  "infoSize": {
+    "message": "Taille du fichier"
+  },
+  "infoSources": {
+    "message": "Sources"
+  },
+  "infoDiscoveredFrom": {
+    "message": "Élément d'origine"
+  },
+  "infoUrl": {
+    "message": "URL"
+  },
+  "infoPage": {
+    "message": "Page"
+  },
+  "infoFrame": {
+    "message": "Frame"
+  },
+  "infoState": {
+    "message": "État"
+  },
+  "infoVisible": {
+    "message": "Visible sur la page"
+  },
+  "infoTracking": {
+    "message": "Tracking"
+  },
+  "infoHash": {
+    "message": "Empreinte SHA-256"
+  },
+  "trackingProbable": {
+    "message": "probable"
+  },
+  "trackingReason1x1": {
+    "message": "1 × 1 px"
+  },
+  "trackingReasonTiny": {
+    "message": "très petite"
+  },
+  "trackingReasonInvisible": {
+    "message": "affichée à 1 px ou moins"
+  },
+  "trackingReasonHost": {
+    "message": "domaine de mesure connu"
+  },
+  "trackingReasonUrl": {
+    "message": "URL évoquant une mesure"
+  },
+  "trackingReasonNonVisual": {
+    "message": "chargée sans usage visuel"
+  },
+  "statsTitle": {
+    "message": "Statistiques"
+  },
+  "statDetected": {
+    "message": "Images détectées"
+  },
+  "statUnique": {
+    "message": "Images uniques"
+  },
+  "statGroups": {
+    "message": "Groupes de variantes"
+  },
+  "statFiltered": {
+    "message": "Images après filtre"
+  },
+  "statSelected": {
+    "message": "Images sélectionnées"
+  },
+  "statUnknown": {
+    "message": "Dimensions inconnues"
+  },
+  "statInaccessible": {
+    "message": "Images inaccessibles"
+  },
+  "statTracking": {
+    "message": "Tracking probable"
+  },
+  "statMax": {
+    "message": "Résolution maximale détectée"
+  },
+  "statFrames": {
+    "message": "Frames analysées"
+  },
+  "statFormats": {
+    "message": "Formats"
+  },
+  "statSources": {
+    "message": "Sources"
+  },
+  "limitationsTitle": {
+    "message": "Limites rencontrées"
+  },
+  "exportTitle": {
+    "message": "Exporter la liste"
+  },
+  "exportScope": {
+    "message": "Contenu :"
+  },
+  "scopeFiltered": {
+    "message": "Images filtrées"
+  },
+  "scopeSelected": {
+    "message": "Images sélectionnées"
+  },
+  "scopeAll": {
+    "message": "Toutes les images"
+  },
+  "exportDone": {
+    "message": "Liste exportée ({0} images)"
+  },
+  "expertTitle": {
+    "message": "Outils experts"
+  },
+  "exportDiagnostic": {
+    "message": "Exporter le diagnostic"
+  },
+  "logTitle": {
+    "message": "Journal technique"
+  },
+  "networkState": {
+    "message": "Mode webRequest actif : {0} · Mode DevTools actif : {1}"
+  },
+  "contentCompareHelp": {
+    "message": "La comparaison par contenu télécharge les images lisibles par la page (règles CORS respectées) pour calculer une empreinte, le vrai format, l'animation et la transparence. Elle consomme du réseau, de la mémoire et du temps."
+  },
+  "contentCompareConfirm": {
+    "message": "Comparer par contenu ? Les images seront téléchargées une nouvelle fois par la page (consommation réseau et mémoire). Les images protégées par CORS ne pourront pas être analysées."
+  },
+  "contentCompareStarted": {
+    "message": "Analyse du contenu lancée"
+  },
+  "permissionHelp": {
+    "message": "L'accès temporaire à cet onglet a expiré ou la page a changé."
+  },
+  "permissionRefused": {
+    "message": "Permission refusée : la fonction reste désactivée."
+  },
+  "errRestrictedPage": {
+    "message": "Chrome n'autorise pas l'analyse de cette page. Ouvrez une page Web classique utilisant HTTP ou HTTPS."
+  },
+  "errWebStore": {
+    "message": "Chrome interdit aux extensions d'analyser la boutique d'extensions. Ouvrez une autre page Web."
+  },
+  "errFileUrl": {
+    "message": "Pour analyser un fichier local, activez « Autoriser l'accès aux URL de fichier » dans les détails de l'extension."
+  },
+  "errNoPermission": {
+    "message": "Accès à la page non accordé. Cliquez sur l'icône de l'extension depuis la page à analyser, ou autorisez l'accès étendu."
+  },
+  "errTabClosed": {
+    "message": "L'onglet analysé a été fermé."
+  },
+  "errErrorPage": {
+    "message": "La page affiche une erreur de chargement : rien à analyser."
+  },
+  "errInjectionFailed": {
+    "message": "Impossible de démarrer l'analyse dans cette page."
+  },
+  "errNoTab": {
+    "message": "Aucun onglet à analyser."
+  },
+  "errNoScan": {
+    "message": "Aucun scan disponible pour cet onglet."
+  },
+  "errNoResponse": {
+    "message": "Le service de l'extension n'a pas répondu. Réessayez."
+  },
+  "errUnknown": {
+    "message": "Erreur inattendue."
+  },
+  "errNothingToDownload": {
+    "message": "Aucune image téléchargeable dans la sélection."
+  },
+  "errLoadFailed": {
+    "message": "chargement impossible"
+  },
+  "errDecodeFailed": {
+    "message": "fichier non décodable comme image"
+  },
+  "errNoIntrinsicSize": {
+    "message": "pas de taille intrinsèque"
+  },
+  "errTimeout": {
+    "message": "délai dépassé"
+  },
+  "errHttp": {
+    "message": "erreur HTTP"
+  },
+  "errBlobUnavailable": {
+    "message": "blob expiré ou illisible depuis ce contexte"
+  },
+  "errBlobTooLarge": {
+    "message": "blob trop volumineux pour être copié"
+  },
+  "errCorsContent": {
+    "message": "contenu non lisible (CORS) : l'image reste affichable et téléchargeable"
+  },
+  "errContentFailed": {
+    "message": "analyse du contenu impossible"
+  },
+  "errContentTooLarge": {
+    "message": "fichier trop volumineux pour l'analyse de contenu"
+  },
+  "errDebuggerPermission": {
+    "message": "Permission « debugger » non accordée."
+  },
+  "errDebuggerAttach": {
+    "message": "Impossible d'attacher le débogueur à cet onglet."
+  },
+  "errDebuggerBusy": {
+    "message": "Un autre outil de débogage (DevTools ouvert ?) utilise déjà cet onglet."
+  },
+  "errDebuggerCommand": {
+    "message": "Commande DevTools refusée."
+  },
+  "errDiskFull": {
+    "message": "disque plein"
+  },
+  "errFile": {
+    "message": "erreur de fichier"
+  },
+  "errNetwork": {
+    "message": "erreur réseau"
+  },
+  "errDownloadUrl": {
+    "message": "URL non téléchargeable"
+  },
+  "errDownloadCancelled": {
+    "message": "annulé"
+  },
+  "limitCrossOriginStylesheet": {
+    "message": "Des feuilles de style d'un autre domaine ne sont pas lisibles (règle de sécurité du navigateur). Les images qu'elles appliquent sont tout de même trouvées via les styles calculés."
+  },
+  "limitCrossOriginIframe": {
+    "message": "Des iframes d'un autre domaine n'ont pas pu être analysées sans l'accès étendu."
+  },
+  "limitFramesActiveTab": {
+    "message": "Seule la page principale a été analysée. Les iframes d'autres domaines nécessitent l'accès étendu (Options)."
+  },
+  "limitTaintedCanvas": {
+    "message": "Des canvas contaminés par des ressources d'un autre domaine ne peuvent pas être exportés."
+  },
+  "limitCorsContent": {
+    "message": "Le contenu de certaines images n'est pas lisible (CORS) : pas d'empreinte ni de format exact pour celles-ci."
+  },
+  "limitCssElementCap": {
+    "message": "Scan rapide : styles calculés limités aux premiers éléments. Utilisez le scan approfondi pour tout analyser."
+  },
+  "limitResourceTimingBuffer": {
+    "message": "Le tampon Resource Timing de la page est plein : des ressources anciennes peuvent manquer."
+  },
+  "limitNoResourceTiming": {
+    "message": "Resource Timing indisponible dans cette page."
+  },
+  "limitMutationCap": {
+    "message": "Observation des changements arrêtée : volume maximal atteint."
+  },
+  "limitScrollCapped": {
+    "message": "Défilement arrêté par la limite de durée ou d'étapes (page possiblement à défilement infini)."
+  },
+  "limitStoppedByUser": {
+    "message": "Scan interrompu par l'utilisateur : résultats partiels."
+  },
+  "limitStorageQuota": {
+    "message": "Quota de stockage de session atteint : certaines data URLs volumineuses ne seront pas conservées après redémarrage du service."
+  },
+  "limitMaxResources": {
+    "message": "Nombre maximal de ressources atteint (20 000)."
+  },
+  "limitWebRequestPermission": {
+    "message": "Mode réseau activé mais permissions non accordées."
+  },
+  "limitDebuggerPermission": {
+    "message": "Mode DevTools activé mais permission « debugger » non accordée."
+  },
+  "limitDebuggerBusy": {
+    "message": "Mode DevTools indisponible : l'onglet est déjà en cours de débogage."
+  },
+  "limitDebuggerFailed": {
+    "message": "Mode DevTools indisponible pour cette page."
+  },
+  "limitWorkerRestarted": {
+    "message": "Le service de l'extension a redémarré pendant le scan : résultats partiels. Relancez le scan."
+  },
+  "optionsTitle": {
+    "message": "Brave_extract : options"
+  },
+  "optSectionFilters": {
+    "message": "Filtres par défaut"
+  },
+  "optSectionDetection": {
+    "message": "Détection"
+  },
+  "optSectionDeep": {
+    "message": "Scan approfondi"
+  },
+  "optSectionAnalysis": {
+    "message": "Analyse"
+  },
+  "optSectionDownloads": {
+    "message": "Téléchargements"
+  },
+  "optSectionNetwork": {
+    "message": "Mode réseau avancé (facultatif)"
+  },
+  "optSectionUi": {
+    "message": "Interface"
+  },
+  "optAutoScan": {
+    "message": "Scanner automatiquement à l'ouverture du popup"
+  },
+  "optDetectCss": {
+    "message": "Détecter les images CSS"
+  },
+  "optScanStylesheets": {
+    "message": "Lire les feuilles de style accessibles"
+  },
+  "optPseudo": {
+    "message": "Analyser ::before et ::after (scan approfondi)"
+  },
+  "optMetadata": {
+    "message": "Open Graph, Twitter Cards et microdonnées"
+  },
+  "optJsonLd": {
+    "message": "Données structurées JSON-LD"
+  },
+  "optResourceTiming": {
+    "message": "Resource Timing (ressources déjà chargées)"
+  },
+  "optInlineSvg": {
+    "message": "SVG inline (exportables en .svg)"
+  },
+  "optCanvas": {
+    "message": "Proposer l'export des canvas accessibles"
+  },
+  "optCanvasHelp": {
+    "message": "L'export de canvas produit une image générée (PNG), distincte des fichiers originaux du site. Les canvas contaminés par une ressource d'un autre domaine ne sont jamais exportés."
+  },
+  "optIncludeIcons": {
+    "message": "Inclure les icônes et curseurs"
+  },
+  "optIframes": {
+    "message": "Analyser les iframes accessibles"
+  },
+  "optObserverDuration": {
+    "message": "Durée d'observation des changements (ms)"
+  },
+  "optMaxMutations": {
+    "message": "Nombre maximal de changements observés"
+  },
+  "optAutoScroll": {
+    "message": "Faire défiler automatiquement la page pour charger les images différées"
+  },
+  "optAutoScrollWarning": {
+    "message": "Le défilement automatique modifie temporairement l'état visuel de la page. Il peut être arrêté à tout moment."
+  },
+  "optScrollDelay": {
+    "message": "Délai entre les étapes (ms)"
+  },
+  "optScrollStep": {
+    "message": "Distance de défilement (px)"
+  },
+  "optScrollDuration": {
+    "message": "Durée maximale (ms)"
+  },
+  "optScrollSteps": {
+    "message": "Nombre maximal d'étapes"
+  },
+  "optScrollRestore": {
+    "message": "Revenir à la position initiale"
+  },
+  "optConcurrentAnalyses": {
+    "message": "Analyses simultanées"
+  },
+  "optAnalysisTimeout": {
+    "message": "Délai maximal par image (ms)"
+  },
+  "optRatioTolerance": {
+    "message": "Tolérance de ratio (0,03 = 3 %)"
+  },
+  "optSquareTolerance": {
+    "message": "Tolérance « carrée »"
+  },
+  "optSmallIcon": {
+    "message": "Taille max. d'une petite icône (px)"
+  },
+  "optMaxInline": {
+    "message": "Taille max. des data URLs / SVG inline / canvas (octets)"
+  },
+  "optDuplicateStrategy": {
+    "message": "Gestion des doublons"
+  },
+  "dupGroupVariants": {
+    "message": "Regrouper doublons et variantes"
+  },
+  "dupHideExact": {
+    "message": "Doublons d'URL uniquement"
+  },
+  "dupShowAll": {
+    "message": "Tout afficher"
+  },
+  "optContentComparison": {
+    "message": "Comparaison par contenu pendant le scan (empreinte, format réel, animation, transparence)"
+  },
+  "optConcurrentDownloads": {
+    "message": "Téléchargements simultanés"
+  },
+  "optRetries": {
+    "message": "Nouvelles tentatives"
+  },
+  "optFolderTemplate": {
+    "message": "Dossier (dans Téléchargements)"
+  },
+  "optFileTemplate": {
+    "message": "Modèle de nom de fichier"
+  },
+  "optTemplateHelp": {
+    "message": "Variables : {index} {domain} {pageTitle} {originalName} {width} {height} {format} {extension} {date} {time} {source}"
+  },
+  "optTemplatePreview": {
+    "message": "Exemple :"
+  },
+  "optNetworkHelp": {
+    "message": "Ces modes ne sont jamais actifs par défaut. Ils ne servent que pendant un scan approfondi et demandent des permissions supplémentaires au moment où vous les activez."
+  },
+  "optWebRequest": {
+    "message": "Observer les images chargées (webRequest)"
+  },
+  "optWebRequestHelp": {
+    "message": "Demande l'accès à tous les sites. Lecture seule : les requêtes ne sont ni bloquées ni modifiées."
+  },
+  "optDebugger": {
+    "message": "Utiliser le Chrome DevTools Protocol (expérimental)"
+  },
+  "optDebuggerHelp": {
+    "message": "Chrome affiche un bandeau indiquant que Brave_extract débogue ce navigateur tant que l'extension est attachée. Elle s'attache au début du scan approfondi et se détache à la fin, à l'arrêt, à la fermeture de l'onglet ou en cas d'erreur. Incompatible avec DevTools ouvert sur le même onglet."
+  },
+  "optHostAccess": {
+    "message": "Accès étendu à tous les sites :"
+  },
+  "optHostAccessHelp": {
+    "message": "Facultatif. Permet de rescanner après rechargement sans recliquer sur l'icône, et d'analyser les iframes d'autres domaines."
+  },
+  "optRevokeAccess": {
+    "message": "Retirer l'accès étendu"
+  },
+  "optTheme": {
+    "message": "Thème"
+  },
+  "themeSystem": {
+    "message": "Système"
+  },
+  "themeLight": {
+    "message": "Clair"
+  },
+  "themeDark": {
+    "message": "Sombre"
+  },
+  "optLogLevel": {
+    "message": "Niveau du journal"
+  },
+  "optShortcuts": {
+    "message": "Configurer les raccourcis clavier"
+  },
+  "save": {
+    "message": "Enregistrer"
+  },
+  "savedSync": {
+    "message": "Enregistré (synchronisé)"
+  },
+  "savedLocal": {
+    "message": "Enregistré (local)"
+  },
+  "resetDefaults": {
+    "message": "Rétablir les valeurs par défaut"
+  },
+  "resetDone": {
+    "message": "Valeurs par défaut rétablies"
+  },
+  "confirmReset": {
+    "message": "Rétablir tous les réglages par défaut ?"
+  },
+  "clearData": {
+    "message": "Supprimer toutes les données"
+  },
+  "confirmClear": {
+    "message": "Supprimer les réglages et le cache des scans ?"
+  },
+  "clearDone": {
+    "message": "Données supprimées"
+  },
+  "privacyTitle": {
+    "message": "Confidentialité"
+  },
+  "privacySummary": {
+    "message": "Tout fonctionne localement : aucune URL, image ou donnée n'est envoyée à un serveur. Pas de télémétrie, pas de publicité, pas de suivi."
+  },
+  "privacyLink": {
+    "message": "Lire la politique de confidentialité"
+  }
+}

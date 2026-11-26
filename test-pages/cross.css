@@ -1,0 +1,2 @@
+/* Served from the other origin without CORS headers: its rules cannot be read (SecurityError). */
+.cross-origin-rule { background-image: url(images/landscape-640x360.png); }

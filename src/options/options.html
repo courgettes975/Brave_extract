@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brave_extract</title>
+  <link rel="stylesheet" href="../ui/theme.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon-48.png" alt="" width="32" height="32">
+    <h1 data-i18n="optionsTitle"></h1>
+  </header>
+  <main>
+    <form id="form" novalidate>
+      <section>
+        <h2 data-i18n="optSectionFilters"></h2>
+        <div class="grid">
+          <label><span data-i18n="minWidth"></span><input type="number" min="0" max="100000" data-key="defaultFilters.minWidth"></label>
+          <label><span data-i18n="minHeight"></span><input type="number" min="0" max="100000" data-key="defaultFilters.minHeight"></label>
+          <label><span data-i18n="orientationLegend"></span>
+            <select data-key="defaultFilters.orientation">
+              <option value="all" data-i18n="orientation_all"></option>
+              <option value="landscape" data-i18n="orientation_landscape"></option>
+              <option value="portrait" data-i18n="orientation_portrait"></option>
+              <option value="square" data-i18n="orientation_square"></option>
+            </select>
+          </label>
+          <label><span data-i18n="ratioLegend"></span>
+            <select data-key="defaultFilters.ratio">
+              <option value="all" data-i18n="ratioAll"></option>
+              <option value="16:9">16:9</option>
+              <option value="4:3">4:3</option>
+              <option value="3:2">3:2</option>
+              <option value="1:1">1:1</option>
+              <option value="9:16">9:16</option>
+            </select>
+          </label>
+        </div>
+        <fieldset id="formats"><legend data-i18n="formatsLegend"></legend></fieldset>
+        <div class="checks">
+          <label><input type="checkbox" data-key="defaultFilters.hideDuplicates"><span data-i18n="filter_hideDuplicates"></span></label>
+          <label><input type="checkbox" data-key="defaultFilters.bestQualityOnly"><span data-i18n="bestQualityOnly"></span></label>
+          <label><input type="checkbox" data-key="defaultFilters.hideTracking"><span data-i18n="filter_hideTracking"></span></label>
+          <label><input type="checkbox" data-key="defaultFilters.hideFavicons"><span data-i18n="filter_hideFavicons"></span></label>
+          <label><input type="checkbox" data-key="defaultFilters.hideSmallIcons"><span data-i18n="filter_hideSmallIcons"></span></label>
+        </div>
+      </section>
+
+      <section>
+        <h2 data-i18n="optSectionDetection"></h2>
+        <div class="checks">
+          <label><input type="checkbox" data-key="autoScanOnOpen"><span data-i18n="optAutoScan"></span></label>
+          <label><input type="checkbox" data-key="detectCss"><span data-i18n="optDetectCss"></span></label>
+          <label><input type="checkbox" data-key="scanStylesheets"><span data-i18n="optScanStylesheets"></span></label>
+          <label><input type="checkbox" data-key="scanPseudoElements"><span data-i18n="optPseudo"></span></label>
+          <label><input type="checkbox" data-key="detectMetadata"><span data-i18n="optMetadata"></span></label>
+          <label><input type="checkbox" data-key="detectJsonLd"><span data-i18n="optJsonLd"></span></label>
+          <label><input type="checkbox" data-key="useResourceTiming"><span data-i18n="optResourceTiming"></span></label>
+          <label><input type="checkbox" data-key="detectInlineSvg"><span data-i18n="optInlineSvg"></span></label>
+          <label><input type="checkbox" data-key="detectCanvas"><span data-i18n="optCanvas"></span></label>
+          <label><input type="checkbox" data-key="includeIcons"><span data-i18n="optIncludeIcons"></span></label>
+          <label><input type="checkbox" data-key="scanIframes"><span data-i18n="optIframes"></span></label>
+        </div>
+        <p class="muted" data-i18n="optCanvasHelp"></p>
+      </section>
+
+      <section>
+        <h2 data-i18n="optSectionDeep"></h2>
+        <div class="grid">
+          <label><span data-i18n="optObserverDuration"></span><input type="number" min="0" max="120000" step="500" data-key="observerDurationMs"></label>
+          <label><span data-i18n="optMaxMutations"></span><input type="number" min="100" max="500000" data-key="maxMutationRecords"></label>
+        </div>
+        <label class="check"><input type="checkbox" data-key="autoScroll"><span data-i18n="optAutoScroll"></span></label>
+        <p class="warning" data-i18n="optAutoScrollWarning"></p>
+        <div class="grid">
+          <label><span data-i18n="optScrollDelay"></span><input type="number" min="100" max="10000" step="50" data-key="scrollDelayMs"></label>
+          <label><span data-i18n="optScrollStep"></span><input type="number" min="100" max="10000" step="50" data-key="scrollStepPx"></label>
+          <label><span data-i18n="optScrollDuration"></span><input type="number" min="1000" max="300000" step="1000" data-key="scrollMaxDurationMs"></label>
+          <label><span data-i18n="optScrollSteps"></span><input type="number" min="1" max="1000" data-key="scrollMaxSteps"></label>
+        </div>
+        <label class="check"><input type="checkbox" data-key="scrollRestorePosition"><span data-i18n="optScrollRestore"></span></label>
+      </section>
+
+      <section>
+        <h2 data-i18n="optSectionAnalysis"></h2>
+        <div class="grid">
+          <label><span data-i18n="optConcurrentAnalyses"></span><input type="number" min="1" max="32" data-key="maxConcurrentAnalyses"></label>
+          <label><span data-i18n="optAnalysisTimeout"></span><input type="number" min="1000" max="120000" step="500" data-key="analysisTimeoutMs"></label>
+          <label><span data-i18n="optRatioTolerance"></span><input type="number" min="0" max="0.5" step="0.005" data-key="ratioTolerance"></label>
+          <label><span data-i18n="optSquareTolerance"></span><input type="number" min="0" max="0.5" step="0.005" data-key="squareTolerance"></label>
+          <label><span data-i18n="optSmallIcon"></span><input type="number" min="1" max="1024" data-key="smallIconMaxSize"></label>
+          <label><span data-i18n="optMaxInline"></span><input type="number" min="10000" max="5000000" step="10000" data-key="maxInlinePayloadBytes"></label>
+          <label><span data-i18n="optDuplicateStrategy"></span>
+            <select data-key="duplicateStrategy">
+              <option value="group-variants" data-i18n="dupGroupVariants"></option>
+              <option value="hide-exact" data-i18n="dupHideExact"></option>
+              <option value="show-all" data-i18n="dupShowAll"></option>
+            </select>
+          </label>
+        </div>
+        <label class="check"><input type="checkbox" data-key="contentComparison"><span data-i18n="optContentComparison"></span></label>
+        <p class="warning" data-i18n="contentCompareHelp"></p>
+      </section>
+
+      <section>
+        <h2 data-i18n="optSectionDownloads"></h2>
+        <div class="grid">
+          <label><span data-i18n="optConcurrentDownloads"></span><input type="number" min="1" max="10" data-key="maxConcurrentDownloads"></label>
+          <label><span data-i18n="optRetries"></span><input type="number" min="0" max="10" data-key="maxDownloadRetries"></label>
+          <label class="wide"><span data-i18n="optFolderTemplate"></span><input type="text" data-key="folderTemplate" spellcheck="false"></label>
+          <label class="wide"><span data-i18n="optFileTemplate"></span><input type="text" data-key="fileNameTemplate" spellcheck="false"></label>
+        </div>
+        <p class="muted" data-i18n="optTemplateHelp"></p>
+        <p class="muted"><span data-i18n="optTemplatePreview"></span> <code id="template-preview"></code></p>
+      </section>
+
+      <section>
+        <h2 data-i18n="optSectionNetwork"></h2>
+        <p class="muted" data-i18n="optNetworkHelp"></p>
+        <div class="permission">
+          <label class="check"><input type="checkbox" data-key="useWebRequest" id="use-webrequest"><span data-i18n="optWebRequest"></span></label>
+          <p class="muted" data-i18n="optWebRequestHelp"></p>
+        </div>
+        <div class="permission">
+          <label class="check"><input type="checkbox" data-key="useDebugger" id="use-debugger"><span data-i18n="optDebugger"></span></label>
+          <p class="warning" data-i18n="optDebuggerHelp"></p>
+        </div>
+        <div class="permission">
+          <span data-i18n="optHostAccess"></span>
+          <button id="btn-host" class="btn small" type="button"></button>
+          <p class="muted" data-i18n="optHostAccessHelp"></p>
+        </div>
+      </section>
+
+      <section>
+        <h2 data-i18n="optSectionUi"></h2>
+        <div class="grid">
+          <label><span data-i18n="optTheme"></span>
+            <select data-key="theme">
+              <option value="system" data-i18n="themeSystem"></option>
+              <option value="light" data-i18n="themeLight"></option>
+              <option value="dark" data-i18n="themeDark"></option>
+            </select>
+          </label>
+          <label><span data-i18n="optLogLevel"></span>
+            <select data-key="logLevel">
+              <option value="error">error</option>
+              <option value="warn">warn</option>
+              <option value="info">info</option>
+              <option value="debug">debug</option>
+            </select>
+          </label>
+        </div>
+        <label class="check"><input type="checkbox" data-key="expertMode"><span data-i18n="expertMode"></span></label>
+        <p><button id="btn-shortcuts" class="btn small" type="button" data-i18n="optShortcuts"></button></p>
+      </section>
+
+      <div class="actions">
+        <button class="btn primary" type="submit" data-i18n="save"></button>
+        <button id="btn-reset" class="btn" type="button" data-i18n="resetDefaults"></button>
+        <button id="btn-clear" class="btn danger" type="button" data-i18n="clearData"></button>
+        <span id="saved" class="muted" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+    <section>
+      <h2 data-i18n="privacyTitle"></h2>
+      <p data-i18n="privacySummary"></p>
+      <p><a href="../privacy.html" target="_blank" data-i18n="privacyLink"></a></p>
+    </section>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

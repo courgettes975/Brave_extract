@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brave_extract : page de test</title>
+  <!-- Open Graph / Twitter (spec §8) -->
+  <meta property="og:image" content="/images/og-image-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta name="twitter:image" content="/images/og-image-1200x630.png">
+  <link rel="icon" href="/images/icon-32x32.png" sizes="32x32">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="{{OTHER_ORIGIN}}/cross.css">
+  <!-- JSON-LD (spec §9) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Test",
+    "image": [{ "@type": "ImageObject", "url": "/images/jsonld-1600x900.png", "width": 1600, "height": 900 }],
+    "publisher": { "@type": "Organization", "logo": { "@type": "ImageObject", "url": "/images/logo-480x240.svg" } }
+  }
+  </script>
+  <script type="application/ld+json">{ this is not valid json }</script>
+</head>
+<body>
+  <h1>Brave_extract : page de test locale</h1>
+  <p>Chaque section exerce une méthode de détection. Les dimensions réelles des fichiers sont indiquées dans les noms.</p>
+
+  <section id="classic">
+    <h2>1. Images classiques</h2>
+    <img id="img-classic" src="images/landscape-1280x720.png" width="320" height="180" alt="paysage 1280">
+    <img src="images/portrait-1080x1920.png" width="90" height="160" alt="portrait">
+    <img src="images/square-800x800.png" width="120" height="120" alt="carré">
+    <img src="images/static-120x80.gif" alt="gif statique">
+    <img src="images/animated-200x100.gif" alt="gif animé">
+    <img src="images/tiny-1x1.webp" alt="webp 1x1">
+    <img src="images/transparent-400x400.png" width="100" height="100" alt="transparent">
+    <!-- duplicate (level 1) -->
+    <img src="images/landscape-1280x720.png" width="160" height="90" alt="doublon strict">
+    <!-- duplicate after normalisation (level 2): fragment + cache-buster -->
+    <img src="images/landscape-1280x720.png?v=2#frag" width="160" height="90" alt="doublon normalisé">
+  </section>
+
+  <section id="srcset">
+    <h2>2. srcset (w et x)</h2>
+    <img id="img-srcset-w" src="images/landscape-640x360.png"
+         srcset="images/landscape-640x360.png 640w, images/landscape-1280x720.png 1280w, images/landscape-1920x1080.png 1920w, images/landscape-3840x2160.png 3840w"
+         sizes="320px" width="320" height="180" alt="srcset w">
+    <img id="img-srcset-x" src="images/background-1x.png" srcset="images/background-1x.png 1x, images/background-2x.png 2x" width="300" height="150" alt="srcset x">
+  </section>
+
+  <section id="picture">
+    <h2>3. picture / source</h2>
+    <picture>
+      <source type="image/webp" srcset="images/tiny-1x1.webp 1x">
+      <source media="(min-width: 2000px)" srcset="images/landscape-3840x2160.png">
+      <img src="images/landscape-1920x1080.png" width="320" height="180" alt="picture">
+    </picture>
+  </section>
+
+  <section id="lazy">
+    <h2>4. Lazy loading</h2>
+    <img class="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/lazy-2048x1365.png" width="200" height="133" alt="lazy data-src">
+    <img loading="lazy" data-srcset="images/landscape-640x360.png 640w, images/landscape-1920x1080.png 1920w" alt="lazy data-srcset">
+    <div class="lazy-bg" data-bg="images/background-2560x1440.png">data-bg</div>
+    <div data-zoom-image="images/landscape-3840x2160.png">data-zoom-image</div>
+    <div data-custom-hires-image="/images/square-800x800.png">data-* générique</div>
+    <div data-not-an-image="hello world">data-* non image (doit être ignoré)</div>
+    <noscript><img src="images/portrait-1080x1920.png" alt="noscript"></noscript>
+  </section>
+
+  <section id="css">
+    <h2>5. Images CSS</h2>
+    <div class="bg-single">background-image</div>
+    <div class="bg-multiple">plusieurs backgrounds</div>
+    <div class="bg-image-set">image-set()</div>
+    <div class="pseudo">pseudo-éléments ::before</div>
+    <div style="background-image: url('images/square-800x800.png'), url(&quot;images/icon-32x32.png&quot;)">style inline</div>
+    <div style="background: url(images/back\67 round-1x.png) no-repeat">url avec échappement CSS</div>
+  </section>
+
+  <section id="svg">
+    <h2>6. SVG</h2>
+    <img src="images/logo-480x240.svg" alt="svg externe">
+    <img src="images/viewbox-only.svg" width="160" alt="svg viewBox seul">
+    <object type="image/svg+xml" data="images/logo-480x240.svg" width="120" height="60"></object>
+    <svg id="inline-svg" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#e8590c"/></svg>
+    <svg style="display:none"><symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-6 4 2 8-6-5-6 5 2-8-6-4h7z"/></symbol></svg>
+    <svg width="24" height="24"><use href="#icon-star"/></svg>
+  </section>
+
+  <section id="data">
+    <h2>7. data URL, blob URL, canvas</h2>
+    <img id="data-url" alt="data url png" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAhUlEQVR42hXKMREAQQjAwFOCEpSgBCUoQURqDOXnt973HsbDfFgP++E83If38L3ACMzACuzACdzAiz8kRmImVmInTuImXv6hMAqzsAq7cAq38OoPjdGYjdXYjdO4jdd/GIzBHKzBHpzBHbz5w2Is5mIt9uIs7uLtHw7jMA/rsA/ncA/v8APJqaZBflwbaAAAAABJRU5ErkJggg==">
+    <img id="blob-img" alt="blob url (créé par page.js)">
+    <canvas id="canvas" width="320" height="160"></canvas>
+  </section>
+
+  <section id="params">
+    <h2>8. URL avec paramètres, sans extension, variantes CDN</h2>
+    <img src="/cdn/landscape?w=640" width="160" alt="cdn 640">
+    <img src="/cdn/landscape?w=1920" width="160" alt="cdn 1920">
+    <img src="/cdn/landscape?w=3840" width="160" alt="cdn 3840">
+    <img src="/endpoint/photo" width="80" alt="endpoint sans extension">
+  </section>
+
+  <section id="errors">
+    <h2>9. Erreurs et cas limites</h2>
+    <img src="images/does-not-exist.png" alt="404">
+    <img src="/error500.png" alt="500">
+    <img src="http://[invalid" alt="url invalide">
+    <img src="javascript:alert(1)" alt="javascript (ignoré)">
+    <img src="images/pixel-1x1.png?utm_source=newsletter&amp;pixel=1" width="1" height="1" alt="">
+    <img src="{{OTHER_ORIGIN}}/images/square-800x800.png" width="80" alt="cross-origin sans CORS">
+  </section>
+
+  <section id="iframes">
+    <h2>10. iframes</h2>
+    <iframe title="même origine" src="frame.html" width="300" height="120"></iframe>
+    <iframe title="autre origine" src="{{OTHER_ORIGIN}}/" width="300" height="120"></iframe>
+  </section>
+
+  <section id="dynamic">
+    <h2>11. Images ajoutées dynamiquement (MutationObserver)</h2>
+    <div id="dynamic-target"></div>
+  </section>
+
+  <section id="infinite">
+    <h2>12. Simulation de scroll infini</h2>
+    <div id="infinite-list"></div>
+    <div id="infinite-sentinel">…</div>
+  </section>
+
+  <script src="page.js"></script>
+</body>
+</html>

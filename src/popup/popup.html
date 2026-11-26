@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brave_extract</title>
+  <link rel="stylesheet" href="../ui/theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <img src="../icons/icon-32.png" alt="" width="20" height="20">
+    <h1>Brave_extract</h1>
+    <span id="status" class="muted status" role="status" aria-live="polite"></span>
+  </header>
+
+  <div id="error" class="error-box hidden" role="alert"></div>
+  <div id="permission-help" class="hidden help">
+    <button id="btn-grant" class="btn small" type="button" data-i18n="btnGrantAccess"></button>
+  </div>
+
+  <section class="actions" aria-label="Scan">
+    <button id="btn-scan" class="btn primary" type="button" data-i18n="btnScan"></button>
+    <button id="btn-deep" class="btn" type="button" data-i18n="btnDeepScan"></button>
+    <button id="btn-stop" class="btn danger hidden" type="button" data-i18n="btnStop"></button>
+    <button id="btn-rescan" class="btn hidden" type="button" data-i18n="btnRescan"></button>
+  </section>
+
+  <div id="scan-progress" class="progress hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-i18n-aria-label="analysisProgress"><div></div></div>
+
+  <section class="counters" aria-live="polite">
+    <div><strong id="count-detected">0</strong><span data-i18n="countDetected"></span></div>
+    <div><strong id="count-filtered">0</strong><span data-i18n="countFiltered"></span></div>
+    <div><strong id="count-selected">0</strong><span data-i18n="countSelected"></span></div>
+  </section>
+
+  <section class="presets" id="presets" role="group" data-i18n-aria-label="presetsLabel"></section>
+
+  <label class="toggle">
+    <input id="best-only" type="checkbox">
+    <span data-i18n="bestQualityOnly"></span>
+  </label>
+
+  <section class="selection">
+    <button id="btn-select-all" class="btn small" type="button" data-i18n="selectAll"></button>
+    <button id="btn-select-none" class="btn small" type="button" data-i18n="selectNone"></button>
+    <button id="btn-download" class="btn primary small" type="button" data-i18n="downloadSelection"></button>
+  </section>
+
+  <div id="download-status" class="download-status hidden" aria-live="polite">
+    <span id="download-text"></span>
+    <div class="progress"><div id="download-bar"></div></div>
+  </div>
+
+  <ul id="mini-grid" class="mini-grid" data-i18n-aria-label="previewList"></ul>
+  <p id="more" class="muted more hidden"></p>
+
+  <footer>
+    <button id="btn-gallery" class="btn" type="button" data-i18n="openGallery"></button>
+    <button id="btn-options" class="btn small" type="button" data-i18n="openOptions"></button>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>

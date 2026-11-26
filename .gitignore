@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-e2e/
+release/
+test-results/
+*.log
+Brave_extract.txt

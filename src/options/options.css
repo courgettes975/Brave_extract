@@ -1,0 +1,23 @@
+body { max-width: 900px; margin: 0 auto; padding: 20px; }
+header { display: flex; align-items: center; gap: 12px; }
+header h1 { font-size: 20px; }
+section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin: 12px 0;
+}
+section h2 { font-size: 15px; margin: 0 0 10px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 16px; margin-bottom: 10px; }
+.grid label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.grid label.wide { grid-column: 1 / -1; }
+.checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px 16px; }
+.checks label, .check { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+fieldset { border: 1px solid var(--border); border-radius: var(--radius-sm); display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 10px; }
+fieldset label { display: inline-flex; gap: 5px; align-items: center; }
+.warning { color: var(--warning); font-size: 13px; }
+.muted { font-size: 13px; }
+.permission { border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 8px; }
+.actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; position: sticky; bottom: 0; background: var(--bg); padding: 10px 0; }
+code { background: var(--surface-2); padding: 2px 6px; border-radius: 4px; word-break: break-all; }

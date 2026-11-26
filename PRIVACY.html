@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brave_extract : confidentialité</title>
+  <link rel="stylesheet" href="ui/theme.css">
+  <style>
+    body { max-width: 760px; margin: 0 auto; padding: 24px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; }
+  </style>
+</head>
+<body>
+  <h1>Politique de confidentialité de Brave_extract</h1>
+  <p class="muted">Dernière mise à jour : 26 novembre 2026</p>
+  <p>Brave_extract fonctionne entièrement dans votre navigateur. Aucune donnée ne quitte votre ordinateur à l'initiative de l'extension.</p>
+
+  <h2>Données analysées</h2>
+  <p>Uniquement lorsque vous lancez un scan (clic sur l'icône, menu contextuel ou raccourci clavier), l'extension lit dans l'onglet concerné :</p>
+  <ul>
+    <li>le code HTML et les styles de la page (balises img, picture, source, attributs srcset et data-*, styles CSS, SVG) ;</li>
+    <li>les métadonnées publiques de la page (Open Graph, Twitter Cards, JSON-LD) ;</li>
+    <li>la liste des ressources déjà chargées par la page (Resource Timing) ;</li>
+    <li>facultativement, si vous l'activez : les réponses réseau de type image (webRequest ou Chrome DevTools Protocol).</li>
+  </ul>
+  <p>Pour mesurer les dimensions réelles, l'extension charge les images référencées par la page, depuis votre navigateur, comme la page elle-même le ferait.</p>
+
+  <h2>Données non collectées</h2>
+  <p>L'extension ne lit pas et n'enregistre pas : cookies, jetons d'authentification, mots de passe, formulaires, historique de navigation.</p>
+
+  <h2>Stockage</h2>
+  <table>
+    <tr><th>Donnée</th><th>Emplacement</th><th>Durée</th></tr>
+    <tr><td>Réglages</td><td>chrome.storage.sync (ou local)</td><td>jusqu'à suppression</td></tr>
+    <tr><td>Résultats de scan</td><td>chrome.storage.session (mémoire vive)</td><td>jusqu'au rechargement ou à la fermeture de l'onglet, au plus jusqu'à la fermeture du navigateur</td></tr>
+    <tr><td>File de téléchargement</td><td>chrome.storage.session</td><td>jusqu'à la fermeture du navigateur</td></tr>
+    <tr><td>Images</td><td>jamais stockées par l'extension ; seuls les fichiers que vous téléchargez sont enregistrés dans votre dossier Téléchargements</td><td>-</td></tr>
+  </table>
+
+  <h2>Transmission</h2>
+  <p>Aucune donnée n'est envoyée à un serveur de l'éditeur ou d'un tiers. Il n'y a ni télémétrie, ni statistiques d'usage, ni publicité, ni suivi. Les seules requêtes réseau sont celles nécessaires pour charger ou télécharger les images que la page référence, vers les serveurs qui les hébergent.</p>
+
+  <h2>Suppression</h2>
+  <ul>
+    <li>Options de l'extension, bouton « Supprimer toutes les données » : efface réglages et cache.</li>
+    <li>Fermer l'onglet ou recharger la page efface les résultats du scan correspondant.</li>
+    <li>Désinstaller l'extension supprime toutes ses données.</li>
+  </ul>
+</body>
+</html>

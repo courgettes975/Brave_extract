@@ -1,0 +1,37 @@
+{
+  "name": "brave-extract",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Brave_extract — extension Chromium (Manifest V3) pour détecter, analyser, filtrer et télécharger les images d'une page Web.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "icons": "node scripts/generate-icons.mjs",
+    "test-images": "node scripts/generate-test-images.mjs",
+    "build": "node scripts/build.mjs",
+    "build:e2e": "node scripts/build.mjs --e2e",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "node scripts/build.mjs --e2e && node tests/e2e/run-e2e.mjs",
+    "validate": "node scripts/validate-manifest.mjs",
+    "zip": "node scripts/zip.mjs",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run build && npm run validate",
+    "release": "npm run check && npm run zip"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/chrome": "^0.3.8",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "jsdom": "^31.0.1",
+    "playwright": "^1.65.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}
