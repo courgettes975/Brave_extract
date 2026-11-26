@@ -98,12 +98,6 @@
   "presetFhd": {
     "message": "≥ 1920 × 1080"
   },
-  "presetQhd": {
-    "message": "≥ 2560 × 1440"
-  },
-  "presetUhd4k": {
-    "message": "≥ 3840 × 2160"
-  },
   "presetUhd8k": {
     "message": "≥ 7680 × 4320 (8K UHD+)"
   },
@@ -1147,5 +1141,11 @@
   },
   "privacyLink": {
     "message": "Lire la politique de confidentialité"
+  },
+  "presetH720": {
+    "message": "Hauteur mini 720"
+  },
+  "presetH1080": {
+    "message": "Hauteur mini 1080"
   }
 }

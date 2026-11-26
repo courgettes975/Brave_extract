@@ -153,8 +153,8 @@ export const RESOLUTION_PRESETS = [
   { id: 'all', labelKey: 'presetAll', width: 0, height: 0 },
   { id: 'hd', labelKey: 'presetHd', width: 1280, height: 720 },
   { id: 'fhd', labelKey: 'presetFhd', width: 1920, height: 1080 },
-  { id: 'qhd', labelKey: 'presetQhd', width: 2560, height: 1440 },
-  { id: 'uhd4k', labelKey: 'presetUhd4k', width: 3840, height: 2160 },
+  { id: 'h720', labelKey: 'presetH720', width: 0, height: 720 },
+  { id: 'h1080', labelKey: 'presetH1080', width: 0, height: 1080 },
   { id: 'uhd8k', labelKey: 'presetUhd8k', width: 7680, height: 4320 },
 ] as const;
 

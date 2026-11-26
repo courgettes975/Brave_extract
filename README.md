@@ -46,7 +46,7 @@ Les iframes accessibles sont analysées (frame principale, même origine, autre 
 
 **Meilleure qualité** : par groupe, la plus haute résolution **connue** et accessible ; jamais à partir d'estimations ; égalités signalées ; aucune URL reconstruite.
 
-**Filtres** : préréglages HD+ (1280×720), Full HD+ (1920×1080), QHD/1440p+ (2560×1440), 4K UHD+ (3840×2160), 8K UHD+ (7680×4320) ; largeur et hauteur minimales (listes de valeurs et saisie libre, les deux conditions s'appliquent ensemble) ; formats ; orientation ; ratio (16:9, 4:3, 3:2, 1:1, 9:16, personnalisé, tolérance réglable) ; doublons, petites icônes, favicons, tracking probable, visibles, accessibles, dimensions connues, data URLs, SVG, GIF animés, transparentes ; recherche ; sources.
+**Filtres** : boutons rapides Toutes, HD+ (1280×720), Full HD+ (1920×1080), Hauteur mini 720, Hauteur mini 1080 (et 8K UHD+ 7680×4320 dans la galerie) ; largeur et hauteur minimales (listes de valeurs et saisie libre, les deux conditions s'appliquent ensemble) ; formats ; orientation ; ratio (16:9, 4:3, 3:2, 1:1, 9:16, personnalisé, tolérance réglable) ; doublons, petites icônes, favicons, tracking probable, visibles, accessibles, dimensions connues, data URLs, SVG, GIF animés, transparentes ; recherche ; sources.
 
 **Tri** : largeur, hauteur, résolution, nom (A-Z/Z-A), format, ratio, ordre de détection, source, URL, taille de fichier. Les valeurs inconnues sont toujours en fin de liste.
 
