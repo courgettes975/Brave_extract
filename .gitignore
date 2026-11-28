@@ -5,3 +5,5 @@ release/
 test-results/
 *.log
 Brave_extract.txt
+*.pem
+*.crx
