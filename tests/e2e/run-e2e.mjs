@@ -330,6 +330,35 @@ try {
     const offscreenGone = await sw.evaluate(async () => (await chrome.runtime.getContexts({ contextTypes: ['OFFSCREEN_DOCUMENT'] })).length === 0);
     check(`offscreen document closed after the download (${mode})`, offscreenGone);
   }
+  // ---- Popup "Sons et vidéos" panel: every detected media can be selected
+  const mediaPopup = await context.newPage();
+  mediaPopup.on('pageerror', (e) => errors.push(`media popup: ${e.message}`));
+  // The popup normally targets the active tab; as a plain tab it would target itself, so point it at the media page.
+  await mediaPopup.addInitScript((tab) => { chrome.tabs.query = async () => [tab]; }, { id: mediaTabId, url: `${servers.main}/media.html`, active: true });
+  await mediaPopup.goto(`chrome-extension://${extensionId}/popup/popup.html`);
+  await mediaPopup.click('#tab-media');
+  const rows = await waitFor(async () => ((await mediaPopup.locator('#media-list input[type=checkbox]').count()) >= 4 ? true : undefined), 15000, 200);
+  check('popup lists the detected media', rows === true, await mediaPopup.textContent('#media-summary'));
+  const disabledBoxes = await mediaPopup.locator('#media-list input[type=checkbox]:disabled').count();
+  check('every detected media is selectable (no disabled checkbox)', disabledBoxes === 0, `${disabledBoxes} disabled`);
+  await mediaPopup.locator('#media-list label', { hasText: 'Tonalité directe' }).click();
+  check('clicking a media row selects it and enables download', (await mediaPopup.locator('#media-list input:checked').count()) === 1 && !(await mediaPopup.locator('#btn-media-download').isDisabled()));
+  await mediaPopup.click('#btn-media-all');
+  const allChecked = (await mediaPopup.locator('#media-list input:checked').count()) === (await mediaPopup.locator('#media-list input[type=checkbox]').count());
+  check('"Tout sélectionner" selects every media, streams included', allChecked);
+  await mediaPopup.click('#btn-media-download');
+  const toastText = await waitFor(async () => { const t = await mediaPopup.textContent('#toast').catch(() => ''); return t && t.includes('envoyé') ? t : undefined; }, 10000, 200);
+  check('download sends the direct files and reports the streams to record', typeof toastText === 'string' && /fichier\(s\) envoyé\(s\)/.test(toastText) && /flux à enregistrer/.test(toastText), toastText);
+  // Streams only: nothing to download, the user is pointed to the recorder.
+  await mediaPopup.click('#btn-media-scan');
+  await mediaPopup.waitForTimeout(800);
+  await mediaPopup.locator('#media-list li', { hasText: 'Flux du lecteur' }).locator('label').click();
+  await mediaPopup.click('#btn-media-download');
+  const streamToast = await waitFor(async () => { const t = await mediaPopup.textContent('#toast').catch(() => ''); return t && t.includes('flux de lecteur') ? t : undefined; }, 5000, 200);
+  check('a stream-only selection explains that tab recording is needed', typeof streamToast === 'string', streamToast);
+  await mediaPopup.setViewportSize({ width: 404, height: 700 });
+  await mediaPopup.screenshot({ path: join(root, 'docs', 'screenshots', 'popup-media.png') });
+
   const restricted = await send({ type: 'START_RECORDING', tabId: (await sw.evaluate(async () => (await chrome.tabs.query({})).find((t) => t.url?.startsWith('chrome-extension://'))?.id)), mode: 'audio' });
   check('recording an extension page is refused', restricted?.ok === false && restricted.error === 'errRecordRestricted', restricted?.error);
 

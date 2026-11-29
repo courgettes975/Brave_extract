@@ -1255,5 +1255,11 @@
   },
   "mediaDeliveryDash": {
     "message": "Flux DASH (segments) : à enregistrer"
+  },
+  "mediaStreamOnly": {
+    "message": "Ces médias sont des flux de lecteur : ils n'ont pas de fichier à télécharger. Utilisez « Démarrer l'enregistrement » ci-dessus."
+  },
+  "mediaStreamsSkipped": {
+    "message": "{0} flux à enregistrer (non téléchargeables)"
   }
 }

@@ -1255,5 +1255,11 @@
   },
   "mediaDeliveryDash": {
     "message": "DASH stream (segments): record it"
+  },
+  "mediaStreamOnly": {
+    "message": "These are player streams: there is no file to download. Use \"Start recording\" above."
+  },
+  "mediaStreamsSkipped": {
+    "message": "{0} stream(s) to record (not downloadable)"
   }
 }

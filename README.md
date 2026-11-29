@@ -123,7 +123,7 @@ Tests unitaires et d'intégration seuls (141 tests). Les tests d'intégration ex
 npm run test:e2e
 ```
 
-Test de bout en bout (77 vérifications) : compile une variante de test, la charge dans le Chromium de Playwright, pilote la vraie galerie contre la page de test servie localement (scan rapide, scan approfondi, filtres, meilleure qualité, téléchargement en lot, export CSV, arrêt, invalidation du cache, page interdite, options, détection et téléchargement de médias, enregistrement réel audio et vidéo d'un onglet). Première fois : `npx playwright install chromium`.
+Test de bout en bout (83 vérifications) : compile une variante de test, la charge dans le Chromium de Playwright, pilote la vraie galerie contre la page de test servie localement (scan rapide, scan approfondi, filtres, meilleure qualité, téléchargement en lot, export CSV, arrêt, invalidation du cache, page interdite, options, détection et téléchargement de médias, enregistrement réel audio et vidéo d'un onglet). Première fois : `npx playwright install chromium`.
 
 Page de test pour un essai manuel :
 
@@ -268,7 +268,7 @@ Cycle de vie MV3 : aucun état durable dans des variables globales ; scans et fi
 npm run release
 ```
 
-Exécute toutes les vérifications puis produit `release/brave_extract-1.2.0.zip` (contenu de `dist/`, `manifest.json` à la racine). `npm run zip` seul crée l'archive à partir du `dist/` existant.
+Exécute toutes les vérifications puis produit `release/brave_extract-1.2.1.zip` (contenu de `dist/`, `manifest.json` à la racine). `npm run zip` seul crée l'archive à partir du `dist/` existant.
 
 ## 18. Publication éventuelle
 

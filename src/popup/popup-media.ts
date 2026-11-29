@@ -56,7 +56,7 @@ export function initMediaPanel(tabId: number, hooks: Hooks): void {
     const list = $('#media-list');
     list.replaceChildren();
     for (const item of items) {
-      const checkbox = h('input', { type: 'checkbox', disabled: !item.downloadable, 'aria-label': item.title || item.url });
+      const checkbox = h('input', { type: 'checkbox', 'aria-label': item.title || item.url });
       checkbox.checked = selected.has(item.url);
       checkbox.addEventListener('change', () => {
         if (checkbox.checked) selected.add(item.url);
@@ -65,9 +65,9 @@ export function initMediaPanel(tabId: number, hooks: Hooks): void {
       });
       const name = item.title || decodeURIComponent(item.url.split(/[?#]/)[0]!.split('/').filter(Boolean).pop() ?? item.url);
       const streamKey = item.delivery === 'blob' ? 'mediaDeliveryBlob' : item.delivery === 'hls' ? 'mediaDeliveryHls' : item.delivery === 'dash' ? 'mediaDeliveryDash' : null;
-      list.append(h('li', {}, checkbox,
+      list.append(h('li', {}, h('label', { class: 'media-row' }, checkbox,
         h('span', {}, h('span', { class: 'name', text: name, title: item.url }), h('span', { class: 'meta', text: describe(item) }),
-          streamKey ? h('span', { class: 'meta stream', text: t(streamKey) }) : null)));
+          streamKey ? h('span', { class: 'meta stream', text: t(streamKey) }) : null))));
     }
     $('#media-summary').textContent = scanned ? (items.length ? t('mediaFound', items.length) : t('mediaNone')) : '';
     updateDownloadButton();
@@ -75,7 +75,7 @@ export function initMediaPanel(tabId: number, hooks: Hooks): void {
 
   function updateDownloadButton(): void {
     ($('#btn-media-download') as HTMLButtonElement).disabled = selected.size === 0;
-    ($('#btn-media-all') as HTMLButtonElement).disabled = !items.some((i) => i.downloadable);
+    ($('#btn-media-all') as HTMLButtonElement).disabled = items.length === 0;
   }
 
   async function scanMedia(): Promise<void> {
@@ -101,13 +101,20 @@ export function initMediaPanel(tabId: number, hooks: Hooks): void {
 
   $('#btn-media-scan').addEventListener('click', () => void scanMedia());
   $('#btn-media-all').addEventListener('click', () => {
-    for (const i of items) if (i.downloadable) selected.add(i.url);
+    for (const i of items) selected.add(i.url);
     renderMedia();
   });
   $('#btn-media-download').addEventListener('click', async () => {
+    // Streams (blob, HLS, DASH) have no file to fetch: only direct files are sent, and the user is told about the rest.
+    const direct = items.filter((i) => selected.has(i.url) && i.downloadable).map((i) => i.url);
+    const streams = [...selected].filter((u) => !direct.includes(u)).length;
+    if (direct.length === 0) {
+      toast(t('mediaStreamOnly'), 'error');
+      return;
+    }
     try {
-      const result = await sendToBackground<{ started: number; failed: number }>({ type: 'DOWNLOAD_MEDIA', tabId, urls: [...selected] });
-      toast(t('mediaDownloadQueued', result.started) + (result.failed ? ` · ${t('mediaDownloadFailed', result.failed)}` : ''), result.failed ? 'error' : 'success');
+      const result = await sendToBackground<{ started: number; failed: number }>({ type: 'DOWNLOAD_MEDIA', tabId, urls: direct });
+      toast(t('mediaDownloadQueued', result.started) + (result.failed ? ` · ${t('mediaDownloadFailed', result.failed)}` : '') + (streams ? ` · ${t('mediaStreamsSkipped', streams)}` : ''), result.failed ? 'error' : 'success');
     } catch (error) {
       toast(t(errorKey(error)), 'error');
     }

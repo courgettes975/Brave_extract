@@ -95,3 +95,6 @@ h2 { font-size: 13px; margin: 0 0 6px; }
 .media-list .name { display: block; overflow-wrap: anywhere; font-size: 12.5px; }
 .media-list .meta { display: block; font-size: 11px; color: var(--text-muted); }
 .media-list .stream { color: var(--warning); }
+.media-list li { padding: 0; }
+.media-row { display: flex; gap: 8px; align-items: flex-start; padding: 5px 6px; width: 100%; box-sizing: border-box; cursor: pointer; }
+.media-row:hover { background: var(--surface-2); }
