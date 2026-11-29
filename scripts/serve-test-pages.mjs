@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'test-pages');
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.png': 'image/png', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.json': 'application/json',
+  '.png': 'image/png', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.json': 'application/json', '.wav': 'audio/wav', '.mp4': 'video/mp4',
 };
 const CDN = { 640: 'landscape-640x360.png', 1280: 'landscape-1280x720.png', 1920: 'landscape-1920x1080.png', 3840: 'landscape-3840x2160.png' };
 

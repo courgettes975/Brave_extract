@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Brave_extract : page de test audio et vidéo</title>
+  <meta property="og:video" content="/media/promo.mp4">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Test audio et vidéo</h1>
+  <p>Un fichier audio direct, un flux « blob » (comme un lecteur en streaming), un lien de téléchargement.</p>
+  <audio id="direct" controls loop src="/media/tone-2s.wav" title="Tonalité directe"></audio>
+  <video id="streaming" width="160" height="90" controls loop muted></video>
+  <p><a href="/media/tone-2s.wav?download=1" id="media-link">Télécharger la tonalité (lien)</a></p>
+  <p><a href="/page-sans-media.html">Lien qui n'est pas un média</a></p>
+  <script src="media.js"></script>
+</body>
+</html>

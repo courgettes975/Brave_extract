@@ -13,7 +13,7 @@
 </head>
 <body>
   <h1>Politique de confidentialité de Brave_extract</h1>
-  <p class="muted">Dernière mise à jour : 26 novembre 2026</p>
+  <p class="muted">Dernière mise à jour : 29 novembre 2026</p>
   <p>Brave_extract fonctionne entièrement dans votre navigateur. Aucune donnée ne quitte votre ordinateur à l'initiative de l'extension.</p>
 
   <h2>Données analysées</h2>
@@ -22,7 +22,9 @@
     <li>le code HTML et les styles de la page (balises img, picture, source, attributs srcset et data-*, styles CSS, SVG) ;</li>
     <li>les métadonnées publiques de la page (Open Graph, Twitter Cards, JSON-LD) ;</li>
     <li>la liste des ressources déjà chargées par la page (Resource Timing) ;</li>
-    <li>facultativement, si vous l'activez : les réponses réseau de type image (webRequest ou Chrome DevTools Protocol).</li>
+    <li>facultativement, si vous l'activez : les réponses réseau de type image (webRequest ou Chrome DevTools Protocol) ;</li>
+    <li>onglet « Sons et vidéos », uniquement quand vous le demandez : les balises video/audio, les liens vers des fichiers média et les ressources média déjà chargées par la page ;</li>
+    <li>enregistrement de l'onglet, uniquement quand vous cliquez sur « Démarrer l'enregistrement » : le flux audio/vidéo de cet onglet, encodé en WebM dans la mémoire du navigateur puis écrit dans votre dossier Téléchargements. Rien n'est envoyé ailleurs.</li>
   </ul>
   <p>Pour mesurer les dimensions réelles, l'extension charge les images référencées par la page, depuis votre navigateur, comme la page elle-même le ferait.</p>
 
@@ -35,6 +37,7 @@
     <tr><td>Réglages</td><td>chrome.storage.sync (ou local)</td><td>jusqu'à suppression</td></tr>
     <tr><td>Résultats de scan</td><td>chrome.storage.session (mémoire vive)</td><td>jusqu'au rechargement ou à la fermeture de l'onglet, au plus jusqu'à la fermeture du navigateur</td></tr>
     <tr><td>File de téléchargement</td><td>chrome.storage.session</td><td>jusqu'à la fermeture du navigateur</td></tr>
+    <tr><td>Enregistrement en cours</td><td>mémoire du navigateur (document hors écran), supprimé dès que le fichier est écrit ; seul le fichier que vous obtenez est conservé, dans votre dossier Téléchargements</td><td>-</td></tr>
     <tr><td>Images</td><td>jamais stockées par l'extension ; seuls les fichiers que vous téléchargez sont enregistrés dans votre dossier Téléchargements</td><td>-</td></tr>
   </table>
 

@@ -14,11 +14,17 @@
     <span id="status" class="muted status" role="status" aria-live="polite"></span>
   </header>
 
+  <nav class="tabs" role="tablist" data-i18n-aria-label="tabsLabel">
+    <button id="tab-images" class="tab" type="button" role="tab" aria-selected="true" aria-controls="panel-images" data-i18n="tabImages"></button>
+    <button id="tab-media" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-media" data-i18n="tabMedia"></button>
+  </nav>
+
   <div id="error" class="error-box hidden" role="alert"></div>
   <div id="permission-help" class="hidden help">
     <button id="btn-grant" class="btn small" type="button" data-i18n="btnGrantAccess"></button>
   </div>
 
+  <div id="panel-images" class="panel" role="tabpanel" aria-labelledby="tab-images">
   <section class="actions" aria-label="Scan">
     <button id="btn-scan" class="btn primary" type="button" data-i18n="btnScan"></button>
     <button id="btn-deep" class="btn" type="button" data-i18n="btnDeepScan"></button>
@@ -54,6 +60,34 @@
 
   <ul id="mini-grid" class="mini-grid" data-i18n-aria-label="previewList"></ul>
   <p id="more" class="muted more hidden"></p>
+  </div>
+
+  <div id="panel-media" class="panel hidden" role="tabpanel" aria-labelledby="tab-media">
+    <section class="rec-box">
+      <h2 data-i18n="recordTitle"></h2>
+      <div class="rec-mode" role="radiogroup" data-i18n-aria-label="recordModeLabel">
+        <label><input type="radio" name="rec-mode" value="video" checked> <span data-i18n="recordModeVideo"></span></label>
+        <label><input type="radio" name="rec-mode" value="audio"> <span data-i18n="recordModeAudio"></span></label>
+      </div>
+      <div class="actions">
+        <button id="btn-rec-start" class="btn primary" type="button" data-i18n="recordStart"></button>
+        <button id="btn-rec-stop" class="btn danger hidden" type="button" data-i18n="recordStop"></button>
+      </div>
+      <p id="rec-status" class="rec-status hidden" role="status" aria-live="polite"></p>
+      <p class="muted note" data-i18n="recordNotice"></p>
+    </section>
+
+    <section class="media-box">
+      <h2 data-i18n="mediaFilesTitle"></h2>
+      <div class="actions">
+        <button id="btn-media-scan" class="btn" type="button" data-i18n="mediaScan"></button>
+        <button id="btn-media-all" class="btn small" type="button" data-i18n="mediaSelectAll"></button>
+        <button id="btn-media-download" class="btn primary small" type="button" disabled data-i18n="mediaDownload"></button>
+      </div>
+      <p id="media-summary" class="muted note" role="status" aria-live="polite"></p>
+      <ul id="media-list" class="media-list" data-i18n-aria-label="mediaListLabel"></ul>
+    </section>
+  </div>
 
   <footer>
     <button id="btn-gallery" class="btn" type="button" data-i18n="openGallery"></button>

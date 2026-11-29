@@ -1,6 +1,6 @@
 # Politique de confidentialité de Brave_extract
 
-Dernière mise à jour : 26 novembre 2026
+Dernière mise à jour : 29 novembre 2026
 
 Brave_extract fonctionne entièrement dans votre navigateur. Aucune donnée ne quitte votre ordinateur à l'initiative de l'extension.
 
@@ -11,7 +11,9 @@ Uniquement lorsque vous lancez un scan (clic sur l'icône, menu contextuel ou ra
 - le code HTML et les styles de la page (balises `img`, `picture`, `source`, attributs `srcset` et `data-*`, styles CSS, SVG) ;
 - les métadonnées publiques de la page (Open Graph, Twitter Cards, JSON-LD) ;
 - la liste des ressources déjà chargées par la page (Resource Timing) ;
-- facultativement, si vous l'activez : les réponses réseau de type image (webRequest ou Chrome DevTools Protocol).
+- facultativement, si vous l'activez : les réponses réseau de type image (webRequest ou Chrome DevTools Protocol) ;
+- onglet « Sons et vidéos », uniquement quand vous le demandez : les balises `video`/`audio`, les liens vers des fichiers média et les ressources média déjà chargées par la page ;
+- enregistrement de l'onglet, uniquement quand vous cliquez sur « Démarrer l'enregistrement » : le flux audio/vidéo de cet onglet, encodé en WebM dans la mémoire du navigateur puis écrit dans votre dossier Téléchargements. Rien n'est envoyé ailleurs.
 
 Pour mesurer les dimensions réelles, l'extension charge les images référencées par la page, depuis votre navigateur, comme la page elle-même le ferait.
 
@@ -26,6 +28,7 @@ L'extension ne lit pas et n'enregistre pas : cookies, jetons d'authentification,
 | Réglages | `chrome.storage.sync` (ou `local` si la synchronisation échoue) | jusqu'à suppression |
 | Résultats de scan (URL, dimensions, sélection, journal) | `chrome.storage.session` (mémoire vive) | jusqu'au rechargement ou à la fermeture de l'onglet, et au plus jusqu'à la fermeture du navigateur |
 | File de téléchargement | `chrome.storage.session` | jusqu'à la fermeture du navigateur |
+| Enregistrement en cours | mémoire du navigateur (document hors écran), supprimé dès que le fichier est écrit ; seul le fichier que vous obtenez est conservé, dans votre dossier Téléchargements | - |
 | Images | jamais stockées par l'extension ; seuls les fichiers que vous téléchargez sont enregistrés dans votre dossier Téléchargements | - |
 
 ## Transmission

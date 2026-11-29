@@ -1147,5 +1147,113 @@
   },
   "presetH1080": {
     "message": "Hauteur mini 1080"
+  },
+  "tabImages": {
+    "message": "Images"
+  },
+  "tabMedia": {
+    "message": "Sons et vidéos"
+  },
+  "tabsLabel": {
+    "message": "Type de contenu"
+  },
+  "recordTitle": {
+    "message": "Enregistrer l'onglet"
+  },
+  "recordModeLabel": {
+    "message": "Mode d'enregistrement"
+  },
+  "recordModeVideo": {
+    "message": "Vidéo + son"
+  },
+  "recordModeAudio": {
+    "message": "Son seul"
+  },
+  "recordStart": {
+    "message": "Démarrer l'enregistrement"
+  },
+  "recordStop": {
+    "message": "Arrêter et enregistrer"
+  },
+  "recordElapsed": {
+    "message": "Enregistrement en cours : {0}"
+  },
+  "recordSaving": {
+    "message": "Écriture du fichier…"
+  },
+  "recordSaved": {
+    "message": "Fichier enregistré : {0}"
+  },
+  "recordLimitReached": {
+    "message": "Durée maximale de 60 minutes atteinte : l'enregistrement a été sauvegardé."
+  },
+  "recordNotice": {
+    "message": "Capture en temps réel de ce qui joue dans l'onglet (YouTube, streaming, etc.), à vitesse de lecture. Format WebM. N'enregistrez que des contenus dont vous avez le droit de faire une copie. Les contenus protégés (DRM) peuvent donner une image noire ou un silence."
+  },
+  "errRecordNotInvoked": {
+    "message": "Chrome n'autorise l'enregistrement qu'après un clic sur l'icône de l'extension dans cet onglet. Rouvrez le popup depuis l'onglet à enregistrer."
+  },
+  "errRecordRestricted": {
+    "message": "Cet onglet ne peut pas être enregistré (page interne du navigateur ou boutique d'extensions)."
+  },
+  "errRecordBusy": {
+    "message": "Un enregistrement est déjà en cours ou cet onglet est déjà capturé par une autre extension."
+  },
+  "errRecordFailed": {
+    "message": "Impossible de démarrer l'enregistrement de cet onglet."
+  },
+  "errRecordLost": {
+    "message": "L'enregistrement a été interrompu (le navigateur a arrêté l'enregistreur). Rien n'a été sauvegardé."
+  },
+  "errRecordEmpty": {
+    "message": "L'enregistrement est vide : rien n'a été capturé."
+  },
+  "errRecordSaveFailed": {
+    "message": "L'enregistrement est terminé mais le fichier n'a pas pu être écrit sur le disque."
+  },
+  "mediaFilesTitle": {
+    "message": "Fichiers audio et vidéo de la page"
+  },
+  "mediaScan": {
+    "message": "Rechercher les médias"
+  },
+  "mediaScanning": {
+    "message": "Recherche en cours…"
+  },
+  "mediaFound": {
+    "message": "{0} média(s) détecté(s)"
+  },
+  "mediaNone": {
+    "message": "Aucun fichier audio ou vidéo détecté. Pour les lecteurs en streaming (YouTube, etc.), utilisez l'enregistrement de l'onglet."
+  },
+  "mediaSelectAll": {
+    "message": "Tout sélectionner"
+  },
+  "mediaDownload": {
+    "message": "Télécharger la sélection"
+  },
+  "mediaDownloadQueued": {
+    "message": "{0} fichier(s) envoyé(s) au téléchargement"
+  },
+  "mediaDownloadFailed": {
+    "message": "{0} échec(s)"
+  },
+  "mediaListLabel": {
+    "message": "Médias détectés"
+  },
+  "mediaKindVideo": {
+    "message": "Vidéo"
+  },
+  "mediaKindAudio": {
+    "message": "Audio"
+  },
+  "mediaDeliveryBlob": {
+    "message": "Flux du lecteur : à enregistrer"
+  },
+  "mediaDeliveryHls": {
+    "message": "Flux HLS (segments) : à enregistrer"
+  },
+  "mediaDeliveryDash": {
+    "message": "Flux DASH (segments) : à enregistrer"
   }
 }

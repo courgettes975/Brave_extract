@@ -3,7 +3,7 @@
   "name": "__MSG_extName__",
   "short_name": "Brave_extract",
   "description": "__MSG_extDescription__",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "default_locale": "fr",
   "minimum_chrome_version": "116",
   "icons": {
@@ -28,7 +28,7 @@
     "page": "options/options.html",
     "open_in_tab": true
   },
-  "permissions": ["activeTab", "scripting", "storage", "downloads", "contextMenus", "alarms"],
+  "permissions": ["activeTab", "scripting", "storage", "downloads", "contextMenus", "alarms", "tabCapture", "offscreen"],
   "optional_permissions": ["debugger", "webRequest"],
   "optional_host_permissions": ["<all_urls>"],
   "commands": {

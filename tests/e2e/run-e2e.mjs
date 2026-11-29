@@ -4,7 +4,8 @@
 // Honest limitation: automated browsers cannot click the toolbar icon, so the activeTab grant
 // is replaced by a localhost-only host permission in the E2E build (see scripts/build.mjs --e2e).
 import { chromium } from 'playwright';
-import { mkdtemp, rm, mkdir, writeFile } from 'node:fs/promises';
+import { mkdtemp, rm, mkdir, writeFile, readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,6 +34,9 @@ async function waitFor(fn, timeoutMs = 20000, stepMs = 200) {
   return last;
 }
 
+// Extension id derived from the public key written by the E2E build (a-p alphabet of the SHA-256 prefix).
+const e2eManifest = JSON.parse(await readFile(join(extensionPath, 'manifest.json'), 'utf8'));
+const expectedId = [...createHash('sha256').update(Buffer.from(e2eManifest.key, 'base64')).digest('hex').slice(0, 32)].map((c) => String.fromCharCode(97 + parseInt(c, 16))).join('');
 const servers = await startServers(8090);
 const userDataDir = await mkdtemp(join(tmpdir(), 'brave-extract-e2e-'));
 const downloadDir = join(userDataDir, 'downloads');
@@ -45,8 +49,9 @@ const context = await chromium.launchPersistentContext(userDataDir, {
   headless,
   acceptDownloads: true,
   // Playwright passes --disable-extensions by default; it must be removed to load an unpacked extension.
-  ignoreDefaultArgs: ['--disable-extensions'],
-  args: [`--disable-extensions-except=${extensionPath}`, `--load-extension=${extensionPath}`, '--lang=fr'],
+  // --mute-audio is removed too: a muted tab captures silence, which would make the recording test meaningless.
+  ignoreDefaultArgs: ['--disable-extensions', '--mute-audio'],
+  args: [`--disable-extensions-except=${extensionPath}`, `--load-extension=${extensionPath}`, '--lang=fr', '--autoplay-policy=no-user-gesture-required', `--allowlisted-extension-id=${expectedId}`],
   locale: 'fr-FR',
 });
 
@@ -55,7 +60,7 @@ try {
   let [sw] = context.serviceWorkers();
   if (!sw) sw = await context.waitForEvent('serviceworker', { timeout: 15000 });
   const extensionId = new URL(sw.url()).host;
-  check('extension loaded, service worker running', !!extensionId, extensionId);
+  check('extension loaded, service worker running', extensionId === expectedId, extensionId);
 
   const manifest = await sw.evaluate(() => chrome.runtime.getManifest());
   check('manifest_version 3', manifest.manifest_version === 3);
@@ -223,6 +228,74 @@ try {
   const saved = await sw.evaluate(async () => (await chrome.storage.sync.get('settings')).settings?.maxConcurrentDownloads);
   check('options saved to chrome.storage', saved === 5, String(saved));
   check('template preview rendered', /Images\/exemple\.com\/\d{4}-\d{2}-\d{2}\/001_paysage_3840x2160\.jpg/.test((await options.textContent('#template-preview')) ?? ''));
+
+
+  // ---- Audio and video: detection, direct download, tab recording
+  const mediaPage = await context.newPage();
+  mediaPage.on('pageerror', (e) => errors.push(`media page: ${e.message}`));
+  await mediaPage.goto(`${servers.main}/media.html`, { waitUntil: 'load' });
+  await mediaPage.waitForTimeout(1000);
+  const playing = await mediaPage.evaluate(async () => {
+    const a = document.getElementById('direct');
+    await a.play().catch(() => undefined);
+    await new Promise((r) => setTimeout(r, 500));
+    return { paused: a.paused, time: a.currentTime, muted: a.muted, volume: a.volume };
+  });
+  check('test audio is really playing before recording', playing.paused === false && playing.time > 0, JSON.stringify(playing));
+  const mediaTabId = await sw.evaluate(async () => (await chrome.tabs.query({})).find((t) => t.url?.includes('/media.html'))?.id);
+  const send = (msg) => options.evaluate((m) => chrome.runtime.sendMessage(m), msg);
+  const scanReply = await send({ type: 'SCAN_MEDIA', tabId: mediaTabId });
+  const mediaItems = scanReply?.data?.items ?? [];
+  const toneDirect = mediaItems.find((i) => i.url.endsWith('/media/tone-2s.wav') && i.source === 'element');
+  check('media scan succeeds', scanReply?.ok === true, scanReply?.error ?? `${mediaItems.length} items`);
+  check('direct <audio> file detected and downloadable', toneDirect?.kind === 'audio' && toneDirect?.downloadable === true && toneDirect?.title === 'Tonalité directe', JSON.stringify(toneDirect));
+  const streamItem = mediaItems.find((i) => i.url.startsWith('blob:'));
+  check('blob: player stream flagged as not downloadable', streamItem?.delivery === 'blob' && streamItem?.downloadable === false, JSON.stringify(streamItem));
+  check('download link to a media file detected', mediaItems.some((i) => i.url.includes('tone-2s.wav?download=1') && i.source === 'link'));
+  check('Open Graph video detected', mediaItems.some((i) => i.source === 'meta' && i.url.endsWith('/media/promo.mp4')));
+  check('non-media link ignored', !mediaItems.some((i) => i.url.includes('page-sans-media')));
+
+  const dlReply = await send({ type: 'DOWNLOAD_MEDIA', tabId: mediaTabId, urls: [toneDirect?.url, streamItem?.url] });
+  check('only the downloadable media is sent to download', dlReply?.ok === true && dlReply.data.started === 1, JSON.stringify(dlReply));
+  const mediaDl = await waitFor(async () => {
+    const list = await sw.evaluate(async () => (await chrome.downloads.search({})).filter((d) => d.url.includes('tone-2s.wav') && !d.url.includes('download=1')).map((d) => ({ state: d.state, size: d.fileSize || d.bytesReceived, mime: d.mime })));
+    return list.length && list.every((d) => d.state !== 'in_progress') ? list : undefined;
+  }, 20000, 300);
+  check('media file downloaded (32 044 bytes, audio/wav)', mediaDl?.[0]?.state === 'complete' && mediaDl[0].size === 32044, JSON.stringify(mediaDl));
+  const refused = await send({ type: 'DOWNLOAD_MEDIA', tabId: mediaTabId, urls: ['https://evil.test/x.mp4'] });
+  check('URL not found by the scan is refused', refused?.ok === false && refused.error === 'errNothingToDownload', JSON.stringify(refused));
+
+  let lastRecordingId = -1;
+  for (const mode of ['audio', 'video']) {
+    await mediaPage.bringToFront();
+    const started = await send({ type: 'START_RECORDING', tabId: mediaTabId, mode });
+    check(`tab recording starts (${mode})`, started?.ok === true && started.data.status === 'recording', started?.ok ? started.data.mimeType : started?.error);
+    if (!started?.ok) continue;
+    const second = await send({ type: 'START_RECORDING', tabId: mediaTabId, mode });
+    check(`second recording refused while one runs (${mode})`, second?.ok === false && second.error === 'errRecordBusy', second?.error);
+    await mediaPage.waitForTimeout(2500);
+    const stopped = await send({ type: 'STOP_RECORDING' });
+    check(`stop request accepted (${mode})`, stopped?.ok === true && stopped.data.status === 'saving', JSON.stringify(stopped?.data?.status));
+    const finished = await waitFor(async () => {
+      const r = await send({ type: 'GET_RECORDING_STATE' });
+      return r?.data?.status === 'idle' && (r.data.lastFile || r.data.errorCode) ? r.data : undefined;
+    }, 30000, 300);
+    check(`recording saved (${mode})`, !!finished?.lastFile && !finished.errorCode, finished?.errorCode ?? finished?.lastFile);
+    check(`recording path follows the template (${mode})`, /^Brave_extract\/medias\/enregistrements\/127\.0\.0\.1 .+ \d{4}-\d{2}-\d{2} \d{2}-\d{2}-\d{2}\.webm$/.test(finished?.lastFile ?? ''), finished?.lastFile);
+    const rec = await waitFor(async () => {
+      const list = await sw.evaluate(async () => (await chrome.downloads.search({ orderBy: ['-startTime'] })).filter((d) => d.url.startsWith('blob:chrome-extension')).map((d) => ({ id: d.id, state: d.state, size: d.fileSize || d.bytesReceived, mime: d.mime })));
+      const last = list[0];
+      return last && last.id !== lastRecordingId && last.state !== 'in_progress' ? last : undefined;
+    }, 20000, 300);
+    lastRecordingId = rec?.id ?? lastRecordingId;
+    // Silence compresses to under 1 KB per 2.5 s; a real 440 Hz tone (audio) or moving page (video) is far larger.
+    check(`recorded file is WebM with real content (${mode})`, rec?.state === 'complete' && rec.size > 4000 && rec.mime === `${mode}/webm`, JSON.stringify(rec));
+    await mediaPage.waitForTimeout(500);
+    const offscreenGone = await sw.evaluate(async () => (await chrome.runtime.getContexts({ contextTypes: ['OFFSCREEN_DOCUMENT'] })).length === 0);
+    check(`offscreen document closed after the download (${mode})`, offscreenGone);
+  }
+  const restricted = await send({ type: 'START_RECORDING', tabId: (await sw.evaluate(async () => (await chrome.tabs.query({})).find((t) => t.url?.startsWith('chrome-extension://'))?.id)), mode: 'audio' });
+  check('recording an extension page is refused', restricted?.ok === false && restricted.error === 'errRecordRestricted', restricted?.error);
 
   check('no uncaught errors in extension pages', errors.length === 0, errors.slice(0, 3).join(' | '));
 } catch (error) {

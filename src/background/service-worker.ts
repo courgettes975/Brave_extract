@@ -12,7 +12,11 @@ import { createResource } from '../shared/services/resource-factory';
 import { resolveUrl } from '../shared/utils/url-utils';
 import { DownloadManager } from './download-manager';
 import { detachLeftoverDebuggers } from './network-capture';
-import { broadcast, ScanOrchestrator } from './scan-orchestrator';
+import { validateOffscreenEvent } from '../shared/media-messages';
+import type { RecordingState } from '../shared/utils/media-utils';
+import { chromeMediaDeps, MediaService } from './media-service';
+import { RecordingController } from './recorder';
+import { broadcast, isRestrictedUrl, mapInjectionError, ScanOrchestrator } from './scan-orchestrator';
 
 const BOOT_TIME = Date.now();
 const orchestrator = new ScanOrchestrator();
@@ -44,6 +48,42 @@ const downloads = new DownloadManager(
     },
   },
 );
+
+const media = new MediaService(chromeMediaDeps(isRestrictedUrl, mapInjectionError));
+const RECORDING_KEY = 'recording';
+const OFFSCREEN_URL = 'offscreen/offscreen.html';
+
+async function hasOffscreen(): Promise<boolean> {
+  const contexts = await chrome.runtime.getContexts({ contextTypes: [chrome.runtime.ContextType.OFFSCREEN_DOCUMENT] });
+  return contexts.length > 0;
+}
+
+const recorder = new RecordingController({
+  getTab: (tabId) => chrome.tabs.get(tabId),
+  restrictedReason: isRestrictedUrl,
+  getStreamId: (tabId) => chrome.tabCapture.getMediaStreamId({ targetTabId: tabId }),
+  hasOffscreen,
+  createOffscreen: () =>
+    chrome.offscreen.createDocument({
+      url: OFFSCREEN_URL,
+      reasons: [chrome.offscreen.Reason.USER_MEDIA, chrome.offscreen.Reason.AUDIO_PLAYBACK],
+      justification: 'Record the audio/video of the tab chosen by the user and keep it audible while recording.',
+    }),
+  closeOffscreen: async () => {
+    if (await hasOffscreen()) await chrome.offscreen.closeDocument();
+  },
+  sendOffscreen: (command) => chrome.runtime.sendMessage(command),
+  download: (o) => chrome.downloads.download({ url: o.url, filename: o.filename, conflictAction: 'uniquify', saveAs: false }),
+  load: async () => ((await chrome.storage.session.get(RECORDING_KEY))[RECORDING_KEY] as RecordingState | undefined) ?? null,
+  save: async (state) => {
+    await chrome.storage.session.set({ [RECORDING_KEY]: state }).catch(() => undefined);
+  },
+  badge: (tabId, text) => {
+    void chrome.action.setBadgeBackgroundColor({ tabId, color: '#c92a2a' }).catch(() => undefined);
+    void chrome.action.setBadgeText({ tabId, text }).catch(() => undefined);
+  },
+  now: () => Date.now(),
+});
 
 // ----------------------------------------------------------------------------- helpers
 async function flashBadge(tabId: number | undefined, text: string, color: string): Promise<void> {
@@ -182,6 +222,21 @@ async function handleUiRequest(req: UiRequest): Promise<unknown> {
       return applyUiMeasurements(req.tabId, req.updates);
     case 'SETTINGS_CHANGED':
       return true;
+    case 'SCAN_MEDIA':
+      return media.scan(req.tabId);
+    case 'DOWNLOAD_MEDIA':
+      return media.download(req.tabId, req.urls);
+    case 'GET_RECORDING_STATE':
+      return recorder.init();
+    case 'START_RECORDING':
+      await recorder.init();
+      return recorder.start(req.tabId, req.mode);
+    case 'STOP_RECORDING':
+      await recorder.init();
+      return recorder.stop();
+    case 'CLEAR_RECORDING_ERROR':
+      await recorder.clearError();
+      return recorder.snapshot;
     default:
       return null;
   }
@@ -194,6 +249,12 @@ function isExtensionPage(sender: chrome.runtime.MessageSender): boolean {
 chrome.runtime.onMessage.addListener((message: unknown, sender, sendResponse) => {
   if (sender.id !== chrome.runtime.id) return false;
   if (isExtensionPage(sender)) {
+    // Events from the offscreen recording document (a trusted extension page, payload still validated).
+    const recEvent = validateOffscreenEvent(message, chrome.runtime.id);
+    if (recEvent) {
+      void recorder.init().then(() => (recEvent.type === 'REC_FILE' ? recorder.onFile(recEvent) : recorder.onError(recEvent.error)));
+      return false;
+    }
     const req = validateUiRequest(message);
     if (!req) return false; // UI events broadcast by the worker itself are ignored here.
     (async () => {
@@ -229,6 +290,7 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
 // ----------------------------------------------------------------------------- downloads
 chrome.downloads.onChanged.addListener((delta) => {
   void downloads.onChanged(delta);
+  if (delta.state?.current === 'complete' || delta.state?.current === 'interrupted') void recorder.init().then(() => recorder.onDownloadEnded(delta.id));
 });
 
 chrome.alarms.onAlarm.addListener((alarm) => {
@@ -333,6 +395,7 @@ async function startupCleanup(): Promise<void> {
       orchestrator.store.touch(tabId);
     }
   }
+  await recorder.init();
   const queue = await downloads.init();
   if (queue.status === 'running') await downloads.reconcile();
 }

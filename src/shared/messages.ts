@@ -91,7 +91,13 @@ export type UiRequest =
   | { type: 'ANALYZE_CONTENT'; tabId: number }
   | { type: 'OPEN_GALLERY'; tabId: number; focusUrl?: string }
   | { type: 'REPORT_MEASUREMENTS'; tabId: number; updates: AnalysisUpdate[] }
-  | { type: 'SETTINGS_CHANGED' };
+  | { type: 'SETTINGS_CHANGED' }
+  | { type: 'SCAN_MEDIA'; tabId: number }
+  | { type: 'DOWNLOAD_MEDIA'; tabId: number; urls: string[] }
+  | { type: 'GET_RECORDING_STATE' }
+  | { type: 'START_RECORDING'; tabId: number; mode: 'video' | 'audio' }
+  | { type: 'STOP_RECORDING' }
+  | { type: 'CLEAR_RECORDING_ERROR' };
 
 // ---------------------------------------------------------------------------
 // Service worker → UI (broadcast, fire and forget)
@@ -136,7 +142,7 @@ export const UI_REQUEST_TYPES = new Set<UiRequest['type']>([
   'START_QUICK_SCAN', 'START_DEEP_SCAN', 'STOP_SCAN', 'PAUSE_SCAN', 'RESUME_SCAN', 'GET_STATE', 'CLEAR_STATE',
   'UPDATE_FILTERS', 'UPDATE_SELECTION', 'START_DOWNLOAD', 'PAUSE_DOWNLOADS', 'RESUME_DOWNLOADS', 'CANCEL_DOWNLOADS',
   'RETRY_FAILED_DOWNLOADS', 'CLEAR_DOWNLOADS', 'GET_DOWNLOAD_STATE', 'ANALYZE_CONTENT', 'OPEN_GALLERY', 'REPORT_MEASUREMENTS',
-  'SETTINGS_CHANGED',
+  'SETTINGS_CHANGED', 'SCAN_MEDIA', 'DOWNLOAD_MEDIA', 'GET_RECORDING_STATE', 'START_RECORDING', 'STOP_RECORDING', 'CLEAR_RECORDING_ERROR',
 ]);
 
 export const CONTENT_EVENT_TYPES = new Set<ContentEvent['type']>([
@@ -155,12 +161,14 @@ const isIdList = (v: unknown): v is string[] => Array.isArray(v) && v.length <= 
 
 export function validateUiRequest(msg: unknown): UiRequest | null {
   if (!isObject(msg) || typeof msg.type !== 'string' || !UI_REQUEST_TYPES.has(msg.type as UiRequest['type'])) return null;
-  const needsTab = !['PAUSE_DOWNLOADS', 'RESUME_DOWNLOADS', 'CANCEL_DOWNLOADS', 'RETRY_FAILED_DOWNLOADS', 'CLEAR_DOWNLOADS', 'GET_DOWNLOAD_STATE', 'SETTINGS_CHANGED'].includes(msg.type);
+  const needsTab = !['PAUSE_DOWNLOADS', 'RESUME_DOWNLOADS', 'CANCEL_DOWNLOADS', 'RETRY_FAILED_DOWNLOADS', 'CLEAR_DOWNLOADS', 'GET_DOWNLOAD_STATE', 'SETTINGS_CHANGED', 'GET_RECORDING_STATE', 'STOP_RECORDING', 'CLEAR_RECORDING_ERROR'].includes(msg.type);
   if (needsTab && !isTabId(msg.tabId)) return null;
   if (msg.type === 'UPDATE_SELECTION' && (!isIdList(msg.ids) || !['set', 'add', 'remove'].includes(String(msg.mode)))) return null;
   if (msg.type === 'START_DOWNLOAD' && !isIdList(msg.ids)) return null;
   if (msg.type === 'UPDATE_FILTERS' && !isObject(msg.filters)) return null;
   if (msg.type === 'REPORT_MEASUREMENTS' && (!Array.isArray(msg.updates) || msg.updates.length > 2000)) return null;
+  if (msg.type === 'DOWNLOAD_MEDIA' && (!Array.isArray(msg.urls) || msg.urls.length > 300 || !msg.urls.every((u) => typeof u === 'string' && u.length <= 4000))) return null;
+  if (msg.type === 'START_RECORDING' && msg.mode !== 'video' && msg.mode !== 'audio') return null;
   if (msg.type === 'OPEN_GALLERY' && msg.focusUrl !== undefined && typeof msg.focusUrl !== 'string') return null;
   return msg as unknown as UiRequest;
 }

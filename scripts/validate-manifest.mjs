@@ -14,7 +14,7 @@ ok(manifest.manifest_version === 3, 'manifest_version must be 3');
 ok(!!manifest.background?.service_worker && !manifest.background.scripts, 'background must be a service worker');
 ok(!manifest.browser_action && !manifest.page_action, 'no Manifest V2 action keys');
 ok(!(manifest.host_permissions ?? []).includes('<all_urls>'), '<all_urls> must not be a required host permission');
-const allowed = new Set(['activeTab', 'scripting', 'storage', 'downloads', 'contextMenus', 'alarms']);
+const allowed = new Set(['activeTab', 'scripting', 'storage', 'downloads', 'contextMenus', 'alarms', 'tabCapture', 'offscreen']);
 for (const p of manifest.permissions ?? []) ok(allowed.has(p), `unexpected required permission: ${p}`);
 for (const p of manifest.optional_permissions ?? []) ok(['debugger', 'webRequest'].includes(p), `unexpected optional permission: ${p}`);
 ok(/script-src 'self'/.test(manifest.content_security_policy?.extension_pages ?? ''), 'CSP must restrict scripts to the package');
@@ -27,6 +27,8 @@ const referenced = [
   ...Object.values(manifest.action?.default_icon ?? {}),
   'content/content-script.js',
   'gallery/gallery.html',
+  'offscreen/offscreen.html',
+  'offscreen/offscreen.js',
 ].filter(Boolean);
 for (const file of referenced) ok(existsSync(join(dist, file)), `missing file: ${file}`);
 

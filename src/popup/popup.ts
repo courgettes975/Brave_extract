@@ -6,6 +6,7 @@ import { localizeDocument, t } from '../shared/utils/i18n';
 import { $, applyTheme, BROKEN_IMAGE, dimensionsLabel, displayName, getActiveTab, h, previewUrl, toast } from '../ui/common';
 import { ScanClient } from '../ui/scan-client';
 import { buildViewModel, type ViewModel } from '../ui/view-model';
+import { initMediaPanel } from './popup-media';
 
 const MINI_GRID_LIMIT = 48;
 let settings: ExtensionSettings;
@@ -176,6 +177,8 @@ async function init(): Promise<void> {
     const granted = await chrome.permissions.request({ origins: [origin] }).catch(() => false);
     if (granted) void startScan('quick');
   });
+
+  initMediaPanel(tabId, { showError: setError });
 
   const state = await client.refresh();
   void client.refreshDownloads().catch(() => undefined);
