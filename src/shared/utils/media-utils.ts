@@ -222,36 +222,38 @@ export function mediaDownloadPath(item: Pick<MediaItem, 'url' | 'extension' | 'k
 
 export type RecordingMode = 'video' | 'audio';
 
-const VIDEO_MIMES = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm;codecs=h264,opus', 'video/webm', 'video/mp4'];
-const AUDIO_MIMES = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'];
+/** Video is recorded as AVI (Motion-JPEG + PCM), sound only as WAV (PCM): the formats the user asked for. */
+export const RECORDING_FORMATS = {
+  video: { extension: 'avi', mimeType: 'video/x-msvideo' },
+  audio: { extension: 'wav', mimeType: 'audio/wav' },
+} as const;
 
-/** First MediaRecorder mime type the browser supports for this mode, or null. */
-export function pickRecorderMime(mode: RecordingMode, isSupported: (mime: string) => boolean): string | null {
-  const candidates = mode === 'audio' ? AUDIO_MIMES : VIDEO_MIMES;
-  return candidates.find((m) => isSupported(m)) ?? null;
-}
-
-export function recordingExtension(mime: string): string {
-  const base = mime.toLowerCase().split(';')[0]!.trim();
-  if (base === 'video/mp4') return 'mp4';
-  if (base === 'audio/mp4') return 'm4a';
-  if (base === 'audio/ogg') return 'ogg';
-  return 'webm';
+export function recordingExtension(mode: RecordingMode): string {
+  return RECORDING_FORMATS[mode].extension;
 }
 
 /** Relative path of a finished recording: Brave_extract/medias/enregistrements/<domain>-<title>-<date>-<time>.<ext>. */
-export function recordingPath(opts: { pageUrl: string; title: string; mode: RecordingMode; mime: string; date: Date }): string {
-  const ext = recordingExtension(opts.mime);
+export function recordingPath(opts: { pageUrl: string; title: string; mode: RecordingMode; date: Date }): string {
+  const ext = recordingExtension(opts.mode);
   const title = opts.title.trim() ? ` ${opts.title.trim()}` : '';
   const raw = `${domainOf(opts.pageUrl)}${title} ${formatDate(opts.date)} ${formatTime(opts.date)}`;
   const file = sanitizeFileName(`${raw}.${ext}`, `recording.${ext}`);
   return `${MEDIA_FOLDER}/enregistrements/${file}`;
 }
 
-/** Hard limit of one recording: chunks stay in memory until the file is written. */
-export const MAX_RECORDING_MS = 60 * 60 * 1000;
-export const VIDEO_BITS_PER_SECOND = 2_500_000;
-export const AUDIO_BITS_PER_SECOND = 128_000;
+/**
+ * Limits of one recording. AVI (JPEG frames) and WAV (raw PCM) are much bigger than WebM, and the file is
+ * assembled in the browser before it is written, hence the shorter video limit (about 0.5 GB).
+ */
+export const MAX_VIDEO_RECORDING_MS = 10 * 60 * 1000;
+export const MAX_AUDIO_RECORDING_MS = 60 * 60 * 1000;
+export const AVI_FPS = 15;
+export const AVI_MAX_WIDTH = 1280;
+export const AVI_JPEG_QUALITY = 0.7;
+
+export function maxRecordingMs(mode: RecordingMode): number {
+  return mode === 'video' ? MAX_VIDEO_RECORDING_MS : MAX_AUDIO_RECORDING_MS;
+}
 
 export interface RecordingState {
   status: 'idle' | 'starting' | 'recording' | 'saving';
@@ -276,6 +278,7 @@ export const IDLE_RECORDING: RecordingState = {
 /** Maps chrome.tabCapture / getUserMedia error text to an i18n key. */
 export function mapRecordingError(message: string): string {
   if (/not been invoked|activeTab|permission/i.test(message)) return 'errRecordNotInvoked';
+  if (/empty recording/i.test(message)) return 'errRecordEmpty';
   if (/already|active stream|in use/i.test(message)) return 'errRecordBusy';
   if (/cannot capture|chrome:\/\/|restricted|extension/i.test(message)) return 'errRecordRestricted';
   if (/no tab|tab was closed/i.test(message)) return 'errTabClosed';

@@ -6,7 +6,7 @@
  */
 import type { OffscreenCommand, OffscreenReply, RecordingFile } from '../shared/media-messages';
 import {
-  AUDIO_BITS_PER_SECOND, IDLE_RECORDING, MAX_RECORDING_MS, VIDEO_BITS_PER_SECOND, mapRecordingError, recordingPath,
+  IDLE_RECORDING, mapRecordingError, maxRecordingMs, recordingPath,
   type RecordingMode, type RecordingState,
 } from '../shared/utils/media-utils';
 
@@ -65,8 +65,7 @@ export class RecordingController {
       const streamId = await this.deps.getStreamId(tabId);
       if (!(await this.deps.hasOffscreen())) await this.deps.createOffscreen();
       const reply = await this.deps.sendOffscreen({
-        type: 'REC_START', target: 'offscreen', streamId, mode, maxMs: MAX_RECORDING_MS,
-        videoBitsPerSecond: VIDEO_BITS_PER_SECOND, audioBitsPerSecond: AUDIO_BITS_PER_SECOND,
+        type: 'REC_START', target: 'offscreen', streamId, mode, maxMs: maxRecordingMs(mode),
       });
       if (!reply || !reply.ok) throw new Error(reply && !reply.ok ? reply.error : 'no answer from the recorder');
       await this.set({ status: 'recording', startedAt: this.deps.now(), mimeType: reply.mimeType ?? null });
@@ -102,7 +101,7 @@ export class RecordingController {
       await this.fail('errRecordEmpty');
       return;
     }
-    const path = recordingPath({ pageUrl: this.state.pageUrl, title: this.state.pageTitle, mode: this.state.mode, mime: file.mimeType, date: new Date(this.deps.now()) });
+    const path = recordingPath({ pageUrl: this.state.pageUrl, title: this.state.pageTitle, mode: this.state.mode, date: new Date(this.deps.now()) });
     try {
       const downloadId = await this.deps.download({ url: file.url, filename: path });
       await this.set({ ...IDLE_RECORDING, lastFile: path, downloadId, errorCode: file.reason === 'limit' ? 'recordLimitReached' : null });

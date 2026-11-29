@@ -1164,10 +1164,10 @@
     "message": "Mode d'enregistrement"
   },
   "recordModeVideo": {
-    "message": "Vidéo + son"
+    "message": "Vidéo + son (AVI)"
   },
   "recordModeAudio": {
-    "message": "Son seul"
+    "message": "Son seul (WAV)"
   },
   "recordStart": {
     "message": "Démarrer l'enregistrement"
@@ -1185,10 +1185,10 @@
     "message": "Fichier enregistré : {0}"
   },
   "recordLimitReached": {
-    "message": "Durée maximale de 60 minutes atteinte : l'enregistrement a été sauvegardé."
+    "message": "Durée maximale atteinte (10 minutes en vidéo, 60 minutes en son seul) : l'enregistrement a été sauvegardé."
   },
   "recordNotice": {
-    "message": "Capture en temps réel de ce qui joue dans l'onglet (YouTube, streaming, etc.), à vitesse de lecture. Format WebM. N'enregistrez que des contenus dont vous avez le droit de faire une copie. Les contenus protégés (DRM) peuvent donner une image noire ou un silence."
+    "message": "Capture en temps réel de ce qui joue dans l'onglet (YouTube, streaming, etc.), à vitesse de lecture. Vidéo enregistrée en AVI (Motion-JPEG, 15 images/s), son seul en WAV : les fichiers sont volumineux. Durée maximale : 10 minutes en vidéo, 60 minutes en son seul. N'enregistrez que des contenus dont vous avez le droit de faire une copie. Les contenus protégés (DRM) peuvent donner une image noire ou un silence."
   },
   "errRecordNotInvoked": {
     "message": "Chrome n'autorise l'enregistrement qu'après un clic sur l'icône de l'extension dans cet onglet. Rouvrez le popup depuis l'onglet à enregistrer."

@@ -266,8 +266,24 @@ try {
   check('URL not found by the scan is refused', refused?.ok === false && refused.error === 'errNothingToDownload', JSON.stringify(refused));
 
   let lastRecordingId = -1;
+  await mkdir(join(root, 'test-results'), { recursive: true });
   for (const mode of ['audio', 'video']) {
     await mediaPage.bringToFront();
+    const format = mode === 'audio' ? { ext: 'wav', mime: 'audio/wav' } : { ext: 'avi', mime: 'video/x-msvideo' };
+    // The worker broadcasts REC_FILE to every extension page: catch the blob here to inspect the real bytes.
+    await options.evaluate(() => {
+      window.__rec = new Promise((resolve) => {
+        chrome.runtime.onMessage.addListener((m) => {
+          if (m?.type !== 'REC_FILE') return;
+          fetch(m.url).then((r) => r.arrayBuffer()).then((buf) => {
+            const u = new Uint8Array(buf);
+            let bin = '';
+            for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode(...u.subarray(i, i + 0x8000));
+            resolve(btoa(bin));
+          });
+        });
+      });
+    });
     const started = await send({ type: 'START_RECORDING', tabId: mediaTabId, mode });
     check(`tab recording starts (${mode})`, started?.ok === true && started.data.status === 'recording', started?.ok ? started.data.mimeType : started?.error);
     if (!started?.ok) continue;
@@ -281,15 +297,35 @@ try {
       return r?.data?.status === 'idle' && (r.data.lastFile || r.data.errorCode) ? r.data : undefined;
     }, 30000, 300);
     check(`recording saved (${mode})`, !!finished?.lastFile && !finished.errorCode, finished?.errorCode ?? finished?.lastFile);
-    check(`recording path follows the template (${mode})`, /^Brave_extract\/medias\/enregistrements\/127\.0\.0\.1 .+ \d{4}-\d{2}-\d{2} \d{2}-\d{2}-\d{2}\.webm$/.test(finished?.lastFile ?? ''), finished?.lastFile);
+    check(`recording path follows the template (${mode})`, /^Brave_extract\/medias\/enregistrements\/127\.0\.0\.1 .+ \d{4}-\d{2}-\d{2} \d{2}-\d{2}-\d{2}\.(avi|wav)$/.test(finished?.lastFile ?? '') && finished.lastFile.endsWith(`.${format.ext}`), finished?.lastFile);
     const rec = await waitFor(async () => {
       const list = await sw.evaluate(async () => (await chrome.downloads.search({ orderBy: ['-startTime'] })).filter((d) => d.url.startsWith('blob:chrome-extension')).map((d) => ({ id: d.id, state: d.state, size: d.fileSize || d.bytesReceived, mime: d.mime })));
       const last = list[0];
       return last && last.id !== lastRecordingId && last.state !== 'in_progress' ? last : undefined;
     }, 20000, 300);
     lastRecordingId = rec?.id ?? lastRecordingId;
-    // Silence compresses to under 1 KB per 2.5 s; a real 440 Hz tone (audio) or moving page (video) is far larger.
-    check(`recorded file is WebM with real content (${mode})`, rec?.state === 'complete' && rec.size > 4000 && rec.mime === `${mode}/webm`, JSON.stringify(rec));
+    check(`recorded file has the right type and real content (${mode}: ${format.ext})`, rec?.state === 'complete' && rec.size > 100000 && rec.mime === format.mime, JSON.stringify(rec));
+    const b64 = await options.evaluate(() => window.__rec);
+    const bytes = Buffer.from(b64 ?? '', 'base64');
+    const file = join(root, 'test-results', `recording-${mode}.${format.ext}`);
+    await writeFile(file, bytes);
+    const tag = (o, n = 4) => bytes.subarray(o, o + n).toString('latin1');
+    if (mode === 'audio') {
+      const rate = bytes.readUInt32LE(24);
+      const dataBytes = bytes.readUInt32LE(40);
+      const seconds = dataBytes / (rate * 4);
+      check('WAV header valid, stereo 16-bit PCM', tag(0) === 'RIFF' && tag(8) === 'WAVE' && bytes.readUInt16LE(20) === 1 && bytes.readUInt16LE(22) === 2 && bytes.readUInt16LE(34) === 16 && bytes.readUInt32LE(4) === bytes.length - 8 && dataBytes === bytes.length - 44, `${rate} Hz`);
+      check('WAV duration matches the 2.5 s recording', seconds > 1.8 && seconds < 5, `${seconds.toFixed(2)} s`);
+      // The tone is a 440 Hz sine: a real capture has a large peak amplitude, silence has none.
+      let peak = 0;
+      for (let i = 44; i + 1 < bytes.length; i += 2) peak = Math.max(peak, Math.abs(bytes.readInt16LE(i)));
+      check('WAV contains the audible tone (not silence)', peak > 3000, `peak ${peak}`);
+    } else {
+      const frames = bytes.readUInt32LE(12 + 8 + 12 + 4 * 4);
+      check('AVI header valid (RIFF/AVI, MJPG video + PCM audio, index)', tag(0) === 'RIFF' && tag(8) === 'AVI ' && bytes.readUInt32LE(4) === bytes.length - 8 && tag(12) === 'LIST' && tag(20) === 'hdrl' && bytes.includes('MJPG') && bytes.includes('idx1') && bytes.includes('01wb'));
+      check('AVI frame count matches ~15 fps over 2.5 s', frames >= 25 && frames <= 90, `${frames} frames`);
+      check('AVI frames are JPEG images', bytes.includes(Buffer.from([0xff, 0xd8, 0xff])) && bytes.includes(Buffer.from([0xff, 0xd9])));
+    }
     await mediaPage.waitForTimeout(500);
     const offscreenGone = await sw.evaluate(async () => (await chrome.runtime.getContexts({ contextTypes: ['OFFSCREEN_DOCUMENT'] })).length === 0);
     check(`offscreen document closed after the download (${mode})`, offscreenGone);

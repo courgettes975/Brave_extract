@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { validateOffscreenEvent, type OffscreenCommand, type OffscreenReply } from '../../src/shared/media-messages';
 import { validateUiRequest } from '../../src/shared/messages';
 import {
-  classifyMedia, formatDuration, IDLE_RECORDING, mapRecordingError, mediaDownloadPath, pickRecorderMime, recordingPath,
+  classifyMedia, formatDuration, IDLE_RECORDING, mapRecordingError, maxRecordingMs, mediaDownloadPath, recordingPath,
   sanitizeRawMedia, type RawMedia, type RecordingState,
 } from '../../src/shared/utils/media-utils';
 import { RecordingController, type RecorderDeps } from '../../src/background/recorder';
@@ -85,14 +85,13 @@ describe('file names and formats', () => {
     expect(mediaDownloadPath(item!, 'https://example.org/')).toContain('/Intro.mp4');
   });
   it('builds recording paths with date, domain and the right extension', () => {
-    const p = recordingPath({ pageUrl: 'https://www.youtube.com/watch?v=1', title: 'Cours: maths/1', mode: 'video', mime: 'video/webm;codecs=vp9,opus', date: new Date(2026, 10, 29, 14, 5, 9) });
-    expect(p).toBe('Brave_extract/medias/enregistrements/youtube.com Cours_ maths_1 2026-11-29 14-05-09.webm');
-    expect(recordingPath({ pageUrl: 'not a url', title: '', mode: 'audio', mime: 'audio/mp4', date: new Date(2026, 0, 2, 3, 4, 5) })).toMatch(/site 2026-01-02 03-04-05\.m4a$/);
+    const p = recordingPath({ pageUrl: 'https://www.youtube.com/watch?v=1', title: 'Cours: maths/1', mode: 'video', date: new Date(2026, 10, 29, 14, 5, 9) });
+    expect(p).toBe('Brave_extract/medias/enregistrements/youtube.com Cours_ maths_1 2026-11-29 14-05-09.avi');
+    expect(recordingPath({ pageUrl: 'not a url', title: '', mode: 'audio', date: new Date(2026, 0, 2, 3, 4, 5) })).toMatch(/site 2026-01-02 03-04-05\.wav$/);
   });
-  it('picks the first supported recorder format and null when none', () => {
-    expect(pickRecorderMime('video', (m) => m === 'video/webm')).toBe('video/webm');
-    expect(pickRecorderMime('audio', (m) => m.startsWith('audio/webm'))).toBe('audio/webm;codecs=opus');
-    expect(pickRecorderMime('video', () => false)).toBeNull();
+  it('limits a recording by mode: video AVI is bounded much shorter than WAV sound', () => {
+    expect(maxRecordingMs('video')).toBe(10 * 60 * 1000);
+    expect(maxRecordingMs('audio')).toBe(60 * 60 * 1000);
   });
   it('formats durations', () => {
     expect(formatDuration(65)).toBe('1:05');
@@ -104,6 +103,7 @@ describe('file names and formats', () => {
     expect(mapRecordingError('Extension has not been invoked for the current page (see activeTab permission)')).toBe('errRecordNotInvoked');
     expect(mapRecordingError('Cannot capture a chrome:// page')).toBe('errRecordRestricted');
     expect(mapRecordingError('Cannot capture tab with an active stream')).toBe('errRecordBusy');
+    expect(mapRecordingError('empty recording')).toBe('errRecordEmpty');
     expect(mapRecordingError('whatever')).toBe('errRecordFailed');
   });
 });
@@ -121,7 +121,7 @@ describe('message validation', () => {
     expect(validateUiRequest({ type: 'GET_RECORDING_STATE' })).not.toBeNull();
   });
   it('accepts offscreen files only with a blob URL of this extension', () => {
-    const ok = { type: 'REC_FILE', url: 'blob:chrome-extension://abc/1234', mimeType: 'video/webm', size: 10, durationMs: 1000, reason: 'stopped' };
+    const ok = { type: 'REC_FILE', url: 'blob:chrome-extension://abc/1234', mimeType: 'video/x-msvideo', size: 10, durationMs: 1000, reason: 'stopped' };
     expect(validateOffscreenEvent(ok, 'abc')).toEqual(ok);
     expect(validateOffscreenEvent({ ...ok, url: 'blob:chrome-extension://evil/1234' }, 'abc')).toBeNull();
     expect(validateOffscreenEvent({ ...ok, url: 'https://evil.test/x' }, 'abc')).toBeNull();
@@ -146,7 +146,7 @@ function recorderHarness(overrides: Partial<RecorderDeps> = {}) {
     hasOffscreen: async () => offscreen,
     createOffscreen: async () => { offscreen = true; },
     closeOffscreen: async () => { offscreen = false; },
-    sendOffscreen: async (cmd): Promise<OffscreenReply> => { sent.push(cmd); return cmd.type === 'REC_START' ? { ok: true, mimeType: 'video/webm;codecs=vp9,opus' } : { ok: true }; },
+    sendOffscreen: async (cmd): Promise<OffscreenReply> => { sent.push(cmd); return cmd.type === 'REC_START' ? { ok: true, mimeType: 'video/x-msvideo' } : { ok: true }; },
     download: async (o) => { downloads.push(o); return 42; },
     load: async () => saved,
     save: async (s) => { saved = s; },
@@ -158,18 +158,18 @@ function recorderHarness(overrides: Partial<RecorderDeps> = {}) {
 }
 
 const file = (over: Partial<Parameters<RecordingController['onFile']>[0]> = {}) =>
-  ({ type: 'REC_FILE' as const, url: 'blob:chrome-extension://abc/1', mimeType: 'video/webm', size: 1000, durationMs: 5000, reason: 'stopped' as const, ...over });
+  ({ type: 'REC_FILE' as const, url: 'blob:chrome-extension://abc/1', mimeType: 'video/x-msvideo', size: 1000, durationMs: 5000, reason: 'stopped' as const, ...over });
 
 describe('RecordingController', () => {
   it('records, stops, saves the file and closes the offscreen document after the download', async () => {
     const h = recorderHarness();
     const started = await h.controller.start(7, 'video');
-    expect(started).toMatchObject({ status: 'recording', tabId: 7, mode: 'video', mimeType: 'video/webm;codecs=vp9,opus' });
+    expect(started).toMatchObject({ status: 'recording', tabId: 7, mode: 'video', mimeType: 'video/x-msvideo' });
     expect(h.sent[0]).toMatchObject({ type: 'REC_START', streamId: 'stream-1', mode: 'video' });
     expect(h.badges).toContain('REC');
     expect((await h.controller.stop()).status).toBe('saving');
     await h.controller.onFile(file());
-    expect(h.downloads).toEqual([{ url: 'blob:chrome-extension://abc/1', filename: 'Brave_extract/medias/enregistrements/example.org Video 2026-11-29 10-00-00.webm' }]);
+    expect(h.downloads).toEqual([{ url: 'blob:chrome-extension://abc/1', filename: 'Brave_extract/medias/enregistrements/example.org Video 2026-11-29 10-00-00.avi' }]);
     expect(h.controller.snapshot).toMatchObject({ status: 'idle', downloadId: 42, errorCode: null });
     expect(h.isOffscreen()).toBe(true); // blob must outlive the download
     await h.controller.onDownloadEnded(41);

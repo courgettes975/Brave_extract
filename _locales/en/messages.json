@@ -1164,10 +1164,10 @@
     "message": "Recording mode"
   },
   "recordModeVideo": {
-    "message": "Video + sound"
+    "message": "Video + sound (AVI)"
   },
   "recordModeAudio": {
-    "message": "Sound only"
+    "message": "Sound only (WAV)"
   },
   "recordStart": {
     "message": "Start recording"
@@ -1185,10 +1185,10 @@
     "message": "File saved: {0}"
   },
   "recordLimitReached": {
-    "message": "Maximum duration of 60 minutes reached: the recording was saved."
+    "message": "Maximum length reached (10 minutes for video, 60 minutes for sound only): the recording was saved."
   },
   "recordNotice": {
-    "message": "Real-time capture of what plays in the tab (YouTube, streaming, etc.), at playback speed. WebM format. Only record content you have the right to copy. Protected (DRM) content may give a black picture or silence."
+    "message": "Real-time capture of what plays in the tab (YouTube, streaming, etc.), at playback speed. Video is saved as AVI (Motion-JPEG, 15 frames/s), sound only as WAV: files are large. Maximum length: 10 minutes for video, 60 minutes for sound only. Only record content you have the right to copy. Protected (DRM) content may give a black picture or silence."
   },
   "errRecordNotInvoked": {
     "message": "Chrome only allows recording after a click on the extension icon in this tab. Reopen the popup from the tab you want to record."

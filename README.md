@@ -65,8 +65,8 @@ Les iframes accessibles sont analysées (frame principale, même origine, autre 
 | Détection | `video`/`audio` et leurs `source`, liens vers des fichiers média (`.mp3`, `.mp4`, `.webm`, `.m4a`, `.ogg`, `.wav`, `.flac`…), Open Graph (`og:video`, `og:audio`), Resource Timing, iframes accessibles. Durée et résolution affichées quand le lecteur les connaît. |
 | Téléchargement direct | uniquement pour les **fichiers directs** (une URL = un fichier). Dossier `Brave_extract/medias/{domaine}/`. Seules les URL trouvées par le dernier scan de l'onglet sont acceptées. |
 | Flux non téléchargeables | lecteurs MediaSource (`blob:`), playlists HLS (`.m3u8`) et DASH (`.mpd`) : listés mais marqués « à enregistrer » ; les segments (`videoplayback`, `.m4s`, `.ts`) ne sont jamais proposés (ce seraient des morceaux inutilisables). |
-| Enregistrement de l'onglet | `chrome.tabCapture` + `MediaRecorder` dans un document hors écran. Modes **Vidéo + son** (VP9/VP8 + Opus) et **Son seul** (Opus), fichier WebM dans `Brave_extract/medias/enregistrements/`. Le son de l'onglet reste audible pendant l'enregistrement. L'enregistrement continue si le popup est fermé ; le badge **REC** s'affiche sur l'onglet. |
-| Garde-fous | un seul enregistrement à la fois ; arrêt automatique et sauvegarde à 60 minutes (le fichier est construit en mémoire) ; si l'onglet est fermé, ce qui a été capturé est sauvegardé ; un enregistrement orphelin après redémarrage du navigateur est signalé, jamais perdu en silence. |
+| Enregistrement de l'onglet | `chrome.tabCapture` dans un document hors écran. Modes **Vidéo + son** : fichier **AVI** (images Motion-JPEG à 15 images/s, largeur max 1280, son PCM 16 bits), et **Son seul** : fichier **WAV** (PCM 16 bits stéréo). Dossier `Brave_extract/medias/enregistrements/`. Les deux conteneurs sont écrits par l'extension elle-même (le navigateur ne sait pas produire d'AVI ni de MP3), sans bibliothèque externe. Le son de l'onglet reste audible pendant l'enregistrement. L'enregistrement continue si le popup est fermé ; le badge **REC** s'affiche sur l'onglet. |
+| Garde-fous | un seul enregistrement à la fois ; arrêt automatique et sauvegarde à 10 minutes en vidéo (environ 0,5 Go) et 60 minutes en son seul (environ 0,7 Go) : le fichier est assemblé dans le navigateur avant écriture ; si l'onglet est fermé, ce qui a été capturé est sauvegardé ; un enregistrement orphelin après redémarrage du navigateur est signalé, jamais perdu en silence. |
 
 **Interface** : popup rapide, galerie complète (grille ou liste, vignettes chargées progressivement, badges format/source/variante/dimensions inconnues, panneau de détails et de variantes, statistiques, limites rencontrées), page d'options, mode expert (sources, journal technique, export du diagnostic, comparaison par contenu), thèmes clair/sombre/système, menu contextuel, raccourcis configurables, interface en français (anglais inclus).
 
@@ -117,13 +117,13 @@ Lance, dans l'ordre : vérification TypeScript stricte, ESLint, tests unitaires 
 npm test
 ```
 
-Tests unitaires et d'intégration seuls (134 tests). Les tests d'intégration exécutent le vrai moteur de scan sur `test-pages/index.html` dans jsdom (le décodage d'image y est simulé à partir des tailles réelles des fichiers de test).
+Tests unitaires et d'intégration seuls (141 tests). Les tests d'intégration exécutent le vrai moteur de scan sur `test-pages/index.html` dans jsdom (le décodage d'image y est simulé à partir des tailles réelles des fichiers de test).
 
 ```powershell
 npm run test:e2e
 ```
 
-Test de bout en bout (71 vérifications) : compile une variante de test, la charge dans le Chromium de Playwright, pilote la vraie galerie contre la page de test servie localement (scan rapide, scan approfondi, filtres, meilleure qualité, téléchargement en lot, export CSV, arrêt, invalidation du cache, page interdite, options, détection et téléchargement de médias, enregistrement réel audio et vidéo d'un onglet). Première fois : `npx playwright install chromium`.
+Test de bout en bout (77 vérifications) : compile une variante de test, la charge dans le Chromium de Playwright, pilote la vraie galerie contre la page de test servie localement (scan rapide, scan approfondi, filtres, meilleure qualité, téléchargement en lot, export CSV, arrêt, invalidation du cache, page interdite, options, détection et téléchargement de médias, enregistrement réel audio et vidéo d'un onglet). Première fois : `npx playwright install chromium`.
 
 Page de test pour un essai manuel :
 
@@ -182,7 +182,7 @@ Requises :
 | `contextMenus` | entrées du menu clic droit |
 | `alarms` | réveiller le service worker pendant une file de téléchargement et borner la durée d'un scan |
 | `tabCapture` | enregistrer l'audio/vidéo de l'onglet, uniquement quand vous cliquez sur « Démarrer l'enregistrement » (Chrome exige en plus que vous ayez cliqué sur l'icône dans cet onglet) |
-| `offscreen` | document invisible qui héberge le `MediaRecorder` (un service worker n'a pas d'accès aux flux média) |
+| `offscreen` | document invisible qui capture le flux de l'onglet et construit le fichier AVI/WAV (un service worker n'a pas d'accès aux flux média ni au canvas) |
 
 Facultatives, demandées seulement quand vous activez la fonction, refusables sans perte des fonctions de base :
 
@@ -242,13 +242,14 @@ src/
     auto-scroller.ts     défilement facultatif
     dimension-analyzer.ts dimensions réelles, SVG, blob, contenu
     media-scanner.ts     collecte brute des médias (fonction injectée, sans import)
-  offscreen/           document hors écran : getUserMedia (tab) + MediaRecorder, blob WebM
+  offscreen/           document hors écran : getUserMedia (tab), images JPEG (canvas) + PCM (Web Audio), blob AVI ou WAV
   shared/              code pur, testé
     models/              ImageResource, réglages (validation)
     services/            fusion, dédoublonnage, filtres, tri, statistiques, export, plan de téléchargement, journal, stockage
     utils/               URL, srcset/CSS, MIME, fichiers, concurrence, i18n
     messages.ts          protocole typé et validation des messages
     media-messages.ts    messages service worker / document hors écran (blob de cette extension uniquement)
+    utils/avi-writer.ts  écriture AVI (RIFF, Motion-JPEG + PCM, index idx1) ; utils/wav-writer.ts : WAV
   ui/                  modèle de vue et composants communs
   popup/ gallery/ options/
 _locales/fr|en         traductions (français par défaut)
@@ -267,7 +268,7 @@ Cycle de vie MV3 : aucun état durable dans des variables globales ; scans et fi
 npm run release
 ```
 
-Exécute toutes les vérifications puis produit `release/brave_extract-1.1.0.zip` (contenu de `dist/`, `manifest.json` à la racine). `npm run zip` seul crée l'archive à partir du `dist/` existant.
+Exécute toutes les vérifications puis produit `release/brave_extract-1.2.0.zip` (contenu de `dist/`, `manifest.json` à la racine). `npm run zip` seul crée l'archive à partir du `dist/` existant.
 
 ## 18. Publication éventuelle
 
@@ -302,8 +303,8 @@ Voir [PRIVACY.md](PRIVACY.md) (aussi incluse dans l'extension : `privacy.html`, 
 ## Limitations connues (honnêtes)
 
 - **Fichiers non testés en réel** : AVIF, BMP, ICO ne figurent pas dans la page de test (pas d'encodeur fiable sans dépendance) ; leur détection repose sur le même code que PNG/WebP/GIF, couvert par les tests unitaires de type MIME.
-- **Enregistrement d'onglet** : testé pour de vrai (audio et vidéo, fichier WebM non vide, nettoyage du document hors écran) dans le Chromium de Playwright, avec l'extension autorisée explicitement pour la capture (`--allowlisted-extension-id`, variante `dist-e2e` seulement) car l'automatisation ne peut pas cliquer sur l'icône. Non testés : YouTube lui-même (dépend du site et du réseau), contenus DRM, enregistrements de plus de quelques secondes, Edge et Brave.
-- **Enregistrement en temps réel** : il dure aussi longtemps que la lecture et sort en WebM (pas de MP3/MP4 : le navigateur ne les produit pas). Pas de téléchargement des flux YouTube / HLS / DASH : ces flux sont des segments, et l'extension ne contourne ni protections ni conditions d'utilisation des sites. N'enregistrez que des contenus dont vous avez le droit de faire une copie.
+- **Enregistrement d'onglet** : testé pour de vrai (audio WAV et vidéo AVI : en-têtes, durée, nombre d'images, tonalité présente et non silence, nettoyage du document hors écran), et les fichiers produits ont été relus et décodés par VLC (flux MJPG 15 i/s + PCM 48 kHz, index complet, images décodées conformes à la page) dans le Chromium de Playwright, avec l'extension autorisée explicitement pour la capture (`--allowlisted-extension-id`, variante `dist-e2e` seulement) car l'automatisation ne peut pas cliquer sur l'icône. Non testés : YouTube lui-même (dépend du site et du réseau), contenus DRM, enregistrements de plus de quelques secondes, Edge et Brave.
+- **Enregistrement en temps réel** : il dure aussi longtemps que la lecture. Sortie AVI (vidéo) et WAV (son), donc des fichiers volumineux (mesuré : environ 25 Mo/min en vidéo à 800×600, davantage sur une grande fenêtre ; 11 Mo/min en WAV) ; pas de MP3 ni de MP4 : cela demanderait un encodeur externe. Le son et l'image sont synchronisés sur l'horloge réelle, mais l'AVI est à cadence fixe de 15 images/s (image répétée si le navigateur est lent). Pas de téléchargement des flux YouTube / HLS / DASH : ces flux sont des segments, et l'extension ne contourne ni protections ni conditions d'utilisation des sites. N'enregistrez que des contenus dont vous avez le droit de faire une copie.
 - **Non testés automatiquement** : modes webRequest et DevTools (demande de permission interactive), menu contextuel et raccourcis (interface native du navigateur), export de canvas dans un vrai navigateur, comportement dans Edge et Brave (seul Chromium de Playwright a été utilisé).
 - Le test E2E remplace le clic sur l'icône (`activeTab`) par une permission d'hôte limitée à `127.0.0.1`/`localhost`, uniquement dans la variante de test `dist-e2e` ; elle n'est jamais dans `dist`.
 - Taille de fichier affichée seulement quand le navigateur l'expose (même origine ou `Timing-Allow-Origin`, en-têtes webRequest, DevTools, contenu analysé) ; l'extension ne télécharge jamais une image juste pour connaître sa taille.

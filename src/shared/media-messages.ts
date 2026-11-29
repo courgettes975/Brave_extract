@@ -7,8 +7,6 @@ export interface OffscreenStart {
   streamId: string;
   mode: RecordingMode;
   maxMs: number;
-  videoBitsPerSecond: number;
-  audioBitsPerSecond: number;
 }
 export interface OffscreenStop {
   type: 'REC_STOP';
