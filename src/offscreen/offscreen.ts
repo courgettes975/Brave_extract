@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 /**
  * Offscreen document: owns the tab MediaStream and builds the recording file (a service worker has no DOM
  * and cannot record). Nothing leaves the browser: the finished file is a blob URL the worker downloads.

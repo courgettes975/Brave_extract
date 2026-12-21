@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 // Generates the real image files used by test-pages/ (PNG of several sizes, animated GIF, SVG, WebP).
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';

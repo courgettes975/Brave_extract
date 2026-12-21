@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 /** Parsers for srcset (HTML) and url()/image-set() (CSS). Pure functions, no DOM required. */
 
 export interface SrcsetCandidate {

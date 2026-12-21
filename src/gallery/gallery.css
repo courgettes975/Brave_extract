@@ -1,3 +1,7 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+   Copyright (C) 2026 Richard Lavallee (RLE)
+   Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE. */
+
 body { padding: 0 20px 40px; --thumb: 200px; }
 .skip:focus { position: static; width: auto; height: auto; clip: auto; margin: 6px; }
 .app-header {

@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 /**
  * Manifest V3 service worker. It is ephemeral: every listener is registered synchronously at the
  * top level, and all durable state is in chrome.storage (session for scans and downloads, sync for

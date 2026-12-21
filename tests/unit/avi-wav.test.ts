@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 import { describe, expect, it } from 'vitest';
 import { AviWriter, floatToPcm16 } from '../../src/shared/utils/avi-writer';
 import { WavWriter } from '../../src/shared/utils/wav-writer';

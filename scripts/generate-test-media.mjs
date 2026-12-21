@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 // Generates the real audio file used by test-pages/media.html: a 2 s, 440 Hz tone, 8 kHz mono 16-bit WAV.
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';

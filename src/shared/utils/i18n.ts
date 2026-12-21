@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 /**
  * Thin wrapper around chrome.i18n. Messages use {0}, {1}… placeholders that we substitute
  * ourselves (keeps messages.json simple and avoids `$` escaping rules).

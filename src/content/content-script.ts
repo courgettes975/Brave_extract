@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 /**
  * Content script entry point. Injected on demand with chrome.scripting (never declared statically),
  * into every frame the extension is allowed to access. Runs in the isolated world: it reads the

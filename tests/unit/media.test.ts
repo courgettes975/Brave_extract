@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 import { describe, expect, it } from 'vitest';
 import { validateOffscreenEvent, type OffscreenCommand, type OffscreenReply } from '../../src/shared/media-messages';
 import { validateUiRequest } from '../../src/shared/messages';

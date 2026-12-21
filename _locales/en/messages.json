@@ -1142,6 +1142,15 @@
   "privacyLink": {
     "message": "Read the privacy policy"
   },
+  "licenseTitle": {
+    "message": "License"
+  },
+  "licenseSummary": {
+    "message": "Free software under the GNU GPL version 3 or later, copyright (C) 2026 Richard Lavallee (RLE). You may use, study, modify and redistribute it; modified versions stay under the same license. No warranty."
+  },
+  "licenseLink": {
+    "message": "Read the license"
+  },
   "presetH720": {
     "message": "Min height 720"
   },

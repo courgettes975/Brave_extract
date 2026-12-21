@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 /** "Sons et vidéos" panel of the popup: detected media files + tab recording. */
 import { sendToBackground } from '../shared/messages';
 import type { MediaScanState } from '../background/media-service';

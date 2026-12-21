@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 import { LAZY_ATTRIBUTES, LAZY_SRCSET_ATTRIBUTES } from './dom-scanner';
 
 export const OBSERVED_ATTRIBUTES = ['src', 'srcset', 'style', 'poster', 'data', 'href', ...LAZY_ATTRIBUTES, ...LAZY_SRCSET_ATTRIBUTES];

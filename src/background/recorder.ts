@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 /**
  * Tab recording controller (service worker side). The MediaRecorder lives in an offscreen document;
  * this class owns the durable state (chrome.storage.session) and the lifecycle:

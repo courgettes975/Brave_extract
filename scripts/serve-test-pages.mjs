@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 // Local test server for test-pages/ (manual testing and E2E tests). No dependency.
 // Main origin:  http://127.0.0.1:<port>      (default 8080)
 // Other origin: http://127.0.0.1:<port + 1>  (cross-origin images and iframe, no CORS headers)

@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 // Build: bundles each entry point with esbuild (IIFE, no eval, no remote code) and copies static files.
 // Usage: node scripts/build.mjs [--watch] [--e2e]
 import { build, context } from 'esbuild';
@@ -32,6 +36,7 @@ const staticFiles = [
   ['src/ui/theme.css', 'ui/theme.css'],
   ['src/offscreen/offscreen.html', 'offscreen/offscreen.html'],
   ['PRIVACY.html', 'privacy.html'],
+  ['LICENSE', 'LICENSE.txt'],
 ];
 
 async function copyStatic() {

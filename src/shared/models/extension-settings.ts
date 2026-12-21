@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 import type { ImageFormat, Orientation } from './image-resource';
 
 export type RatioPreset = 'all' | '16:9' | '4:3' | '3:2' | '1:1' | '9:16' | 'custom';
