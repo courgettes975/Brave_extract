@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 import type { AnalysisUpdate, ImageResource, RawDiscovery } from '../shared/models/image-resource';
 import type { ScanMode, ScanState } from '../shared/messages';
 import { DEFAULT_FILTERS, type FilterState } from '../shared/models/extension-settings';

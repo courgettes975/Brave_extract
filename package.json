@@ -4,7 +4,7 @@
   "private": true,
   "description": "Brave_extract — extension Chromium (Manifest V3) pour détecter, analyser, filtrer et télécharger les images d'une page Web.",
   "type": "module",
-  "license": "MIT",
+  "license": "GPL-3.0-or-later",
   "scripts": {
     "icons": "node scripts/generate-icons.mjs",
     "test-images": "node scripts/generate-test-images.mjs",

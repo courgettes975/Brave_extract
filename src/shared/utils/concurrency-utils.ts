@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 /** Concurrency primitives: bounded pool with pause / resume / cancel, abortable sleep, timeouts. */
 
 export class CancelledError extends Error {

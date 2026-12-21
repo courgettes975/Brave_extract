@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 // End-to-end test: loads the built extension (dist-e2e) in Playwright's Chromium and drives the
 // real gallery UI against the local test page. Run with: npm run test:e2e
 //

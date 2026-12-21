@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 // Dynamic behaviours of the local test page.
 (function () {
   // Canvas drawing (untainted: exportable when the option is enabled).

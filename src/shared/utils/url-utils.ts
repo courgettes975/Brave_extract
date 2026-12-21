@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 /**
  * URL helpers. Golden rule: normalisation is ONLY for comparison.
  * The original URL provided by the site is always the one used to load or download.

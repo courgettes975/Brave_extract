@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 // Minimal PNG encoder (RGBA, no dependencies) used to generate icons and test images.
 import { deflateSync, crc32 } from 'node:zlib';
 

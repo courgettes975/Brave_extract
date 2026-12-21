@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 // Generates the extension icons (16, 32, 48, 128 px): rounded blue tile with a stylised picture
 // (mountain + sun) and a download arrow. Anti-aliased by 4x4 supersampling.
 import { mkdir, writeFile } from 'node:fs/promises';

@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 /** WAV (RIFF 'WAVE', 16-bit PCM) writer. Samples stay in Blob parts; only the 44-byte header is built here. */
 export interface WavFormat {
   sampleRate: number;

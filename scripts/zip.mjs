@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 // Creates release/brave_extract-<version>.zip from dist/ (manifest.json at the root of the archive).
 // No dependency: ZIP (deflate) written with node:zlib.
 import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';

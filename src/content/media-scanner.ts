@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 /**
  * In-page media collector. It is injected with chrome.scripting.executeScript({ func }), so it MUST be
  * fully self-contained (no imports, no outer variables). It only collects raw facts; classification,

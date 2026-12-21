@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 // @vitest-environment jsdom
 // @vitest-environment-options {"url": "http://127.0.0.1:8080/"}
 import { describe, expect, it } from 'vitest';

@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Richard Lavallee (RLE)
+// Ce fichier fait partie de Brave_extract. Voir LICENSE et NOTICE.
+
 /**
  * Minimal AVI (RIFF) muxer, no dependency. Video is Motion-JPEG (one JPEG per frame), audio is 16-bit
  * PCM. Every browser can produce JPEG frames (canvas) and PCM samples (Web Audio), so this is how the

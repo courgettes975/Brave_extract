@@ -313,3 +313,7 @@ Voir [PRIVACY.md](PRIVACY.md) (aussi incluse dans l'extension : `privacy.html`, 
 - Iframes d'autres domaines et feuilles de style d'autres domaines : analysables seulement dans les limites décrites plus haut.
 - Grilles très grandes : rendu progressif par lots de 120 cartes (pas de virtualisation complète).
 - La comparaison par contenu télécharge une seconde fois les images lisibles ; un avertissement est affiché avant.
+
+## Licence
+
+Brave_extract est un logiciel libre sous licence [GNU GPL version 3 ou ultérieure](LICENSE) (SPDX : `GPL-3.0-or-later`), copyright (C) 2026 Richard Lavallee (RLE). Le texte de la licence est aussi inclus dans l'extension (`LICENSE.txt`, lien depuis la page Options). Aucune dépendance n'est embarquée dans l'extension ; les outils de développement (esbuild, TypeScript, ESLint, Vitest…) gardent leur propre licence.
